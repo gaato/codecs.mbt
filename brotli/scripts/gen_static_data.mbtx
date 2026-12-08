@@ -345,7 +345,7 @@ fn render(dictionary : Bytes, rfc : Array[String]) -> String raise {
     "  ]",
     "  let buffer = Buffer(capacity=\{dictionary.length()})",
     "  for chunk in chunks {",
-    "    buffer.write_bytes(chunk)",
+    "    buffer.write_bytesview(chunk)",
     "  }",
     "  buffer.to_bytes()",
     "}",

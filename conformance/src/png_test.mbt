@@ -99,7 +99,8 @@ fn decode_png(input : Bytes) -> Decoded raise {
     rest = rest[decoder.last_consumed():]
     output.write_bytesview(Bytes::from_array(out[:decoder.last_produced()]))
     match status {
-      Rows => rows.write_bytesview(Bytes::from_array(out[:decoder.last_produced()]))
+      Rows =>
+        rows.write_bytesview(Bytes::from_array(out[:decoder.last_produced()]))
       Metadata =>
         blocks.push(
           (
