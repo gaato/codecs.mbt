@@ -14,7 +14,7 @@ name = "codecs-reference"
 version = "0.0.0"
 edition = "2021"
 # The rustc of the Debian cargo in the MoonBit CI image.
-rust-version = "1.85"
+rust-version = "1.85.1"
 publish = false
 
 [dependencies]
