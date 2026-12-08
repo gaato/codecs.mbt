@@ -41,6 +41,16 @@
         "ebiggers/libdeflate"
       ],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "The reference crates build with the Debian cargo in the MoonBit CI image, so only releases that support its rustc are proposed. Move the constraint when the image's Debian release moves.",
+      "matchManagers": [
+        "cargo"
+      ],
+      "constraints": {
+        "rust": "1.85"
+      },
+      "constraintsFiltering": "strict"
     }
   ],
   "customManagers": [
