@@ -48,7 +48,7 @@
         "cargo"
       ],
       "constraints": {
-        "rust": "1.85"
+        "rust": "=1.85.1"
       },
       "constraintsFiltering": "strict"
     }
