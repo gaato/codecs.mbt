@@ -7,12 +7,16 @@
 
 import {
   "gaato/png/internal/filter",
-  "moonbitlang/core/v128",
+  "moonbitlang/core/simd",
 }
 
-// core's @v128 is experimental: every use would warn. It is confined to
-// this package, so that a change to it touches nothing else. @v128 is used
+// core's @simd is experimental: every use would warn. It is confined to
+// this package, so that a change to it touches nothing else. @simd is used
 // on native and Wasm only, and would warn as unused on JS and Wasm GC.
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/simd" ],
+)
 
 warnings = "-alert_experimental-unused_package"
 

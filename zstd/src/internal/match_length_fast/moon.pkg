@@ -1,10 +1,14 @@
 // Generated from parts/match_length_fast/moon.pkg by scripts/gen_parts.mbtx: edit it there, not here.
 
 import {
-  "moonbitlang/core/v128",
+  "moonbitlang/core/simd",
 }
 
 // Experimental SIMD is confined here; only native and Wasm compile it.
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/simd" ],
+)
 
 warnings = "-alert_experimental-unused_package"
 
