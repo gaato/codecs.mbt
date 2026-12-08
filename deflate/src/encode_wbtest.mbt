@@ -186,7 +186,7 @@ fn decode_available(stream : BytesView, dictionary? : BytesView) -> Bytes raise 
   for ;; {
     let status = decoder.step_into(rest, out, end=false)
     rest = rest[decoder.last_consumed():]
-    got.write_bytes(Bytes::from_array(out[:decoder.last_produced()]))
+    got.write_bytesview(Bytes::from_array(out[:decoder.last_produced()]))
     match status {
       NeedMoreOutput => continue
       NeedMoreInput if rest.length() == 0 => return got.to_bytes()
@@ -214,7 +214,7 @@ test "a flush is a sync flush: the stream so far decodes to the input so far" {
         let status = encoder.step_into(input[pos:cut], out, action=Flush)
         assert_eq(status, NeedMoreInput)
         assert_eq(encoder.last_consumed(), cut - pos)
-        stream.write_bytes(Bytes::from_array(out[:encoder.last_produced()]))
+        stream.write_bytesview(Bytes::from_array(out[:encoder.last_produced()]))
         let so_far = stream.to_bytes()
         if cut > pos || cut == 0 {
           // A new flush ends with an empty stored block.
@@ -238,7 +238,7 @@ test "a flush is a sync flush: the stream so far decodes to the input so far" {
       assert_false(encoder.is_finished())
       assert_eq(encoder.step_into(b"", out, action=Finish), Done)
       assert_true(encoder.is_finished())
-      stream.write_bytes(Bytes::from_array(out[:encoder.last_produced()]))
+      stream.write_bytesview(Bytes::from_array(out[:encoder.last_produced()]))
       let got = if with_dictionary {
         let (got, _) = @fixtures.drive(
           Decoder(dictionary~),

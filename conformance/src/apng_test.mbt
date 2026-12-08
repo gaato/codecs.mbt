@@ -37,7 +37,7 @@ fn decode_frames(
         )
       }
       Rows =>
-        frames[frames.length() - 1].3.write_bytes(
+        frames[frames.length() - 1].3.write_bytesview(
           Bytes::from_array(out[:decoder.last_produced()]),
         )
       Done => break
@@ -217,9 +217,9 @@ fn put_chunk(out : Buffer, name : String, data : Bytes) -> Unit {
   for c in name {
     body.write_byte(c.to_int().to_byte())
   }
-  body.write_bytes(data)
+  body.write_bytesview(data)
   put32(out, data.length().reinterpret_as_uint())
-  out.write_bytes(body.to_bytes())
+  out.write_bytesview(body.to_bytes())
   put32(out, crc_of(body.to_bytes()))
 }
 
@@ -259,11 +259,11 @@ fn interlaced_data(w : Int32, h : Int32, seed : Int32) -> Bytes {
 /// asked.
 fn interlaced_apng(cut~ : Bool = false) -> Bytes {
   let out = Buffer()
-  out.write_bytes(b"\x89PNG\r\n\x1a\n")
+  out.write_bytesview(b"\x89PNG\r\n\x1a\n")
   let header = Buffer()
   put32(header, 8)
   put32(header, 6)
-  header.write_bytes(b"\x08\x02\x00\x00\x01")
+  header.write_bytesview(b"\x08\x02\x00\x00\x01")
   put_chunk(out, "IHDR", header.to_bytes())
   let actl = Buffer()
   put32(actl, 3)
@@ -276,7 +276,7 @@ fn interlaced_apng(cut~ : Bool = false) -> Bytes {
     for v in [w, h, x, y] {
       put32(f, v.reinterpret_as_uint())
     }
-    f.write_bytes(b"\x00\x01\x00\x0a\x00\x00")
+    f.write_bytesview(b"\x00\x01\x00\x0a\x00\x00")
     put_chunk(out, "fcTL", f.to_bytes())
     sequence += 1
   }
@@ -296,7 +296,7 @@ fn interlaced_apng(cut~ : Bool = false) -> Bytes {
     for piece in [data[:half], data[half:]] {
       let f = Buffer()
       put32(f, sequence)
-      f.write_bytes(piece.to_owned())
+      f.write_bytesview(piece.to_owned())
       put_chunk(out, "fdAT", f.to_bytes())
       sequence += 1
     }

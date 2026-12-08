@@ -340,7 +340,7 @@ let dictionary : Bytes = {
   ]
   let buffer = Buffer(capacity=122784)
   for chunk in chunks {
-    buffer.write_bytes(chunk)
+    buffer.write_bytesview(chunk)
   }
   buffer.to_bytes()
 }

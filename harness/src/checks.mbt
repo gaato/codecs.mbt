@@ -389,7 +389,7 @@ fn[E : @codec_bytes.Encode] encode_all(
   let mut rest = input
   for ;; {
     let step = encode_step(encoder, rest, 1000, action)
-    out.write_bytes(step.produced)
+    out.write_bytesview(step.produced)
     rest = rest[step.consumed:]
     match step.stop {
       NeedMoreOutput => continue
@@ -416,7 +416,7 @@ fn[D : @codec_bytes.Decode] decode_available(
   let mut rest = input
   for ;; {
     let step = adapter.step(rest, 4096, end=false)
-    out.write_bytes(step.produced)
+    out.write_bytesview(step.produced)
     rest = rest[step.consumed:]
     match step.stop {
       NeedMoreOutput => continue

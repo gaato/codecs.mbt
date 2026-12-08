@@ -62,7 +62,7 @@ fn[D : @codec_bytes.Decode] decode_with(
     let end = chunk.length() == rest.length()
     let status = decoder.step(chunk, out.mut_view(), end~)
     rest = rest[decoder.last_consumed():]
-    text.write_bytes(Bytes::from_array(out[:decoder.last_produced()]))
+    text.write_bytesview(Bytes::from_array(out[:decoder.last_produced()]))
     assert_true(decoder.memory_usage() <= (1 << 23) + (2 << 17))
     if status is Done {
       return text.to_bytes()
@@ -119,7 +119,7 @@ fn[E : @codec_bytes.Encode] encode_with(e : E, input : Bytes) -> Bytes raise {
     }
     let status = e.step(chunk, out.mut_view(), action~)
     rest = rest[e.last_consumed():]
-    encoded.write_bytes(Bytes::from_array(out[:e.last_produced()]))
+    encoded.write_bytesview(Bytes::from_array(out[:e.last_produced()]))
     if status is Done {
       return encoded.to_bytes()
     }

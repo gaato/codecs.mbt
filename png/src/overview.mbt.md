@@ -77,7 +77,7 @@ fn rows_of(read : () -> Bytes?) -> Bytes raise {
       input = input[decoder.last_consumed():]
       match status {
         Rows =>
-          rows.write_bytes(Bytes::from_array(out[:decoder.last_produced()]))
+          rows.write_bytesview(Bytes::from_array(out[:decoder.last_produced()]))
         Done => return rows.to_bytes()
         NeedMoreInput => break
         _ => ()

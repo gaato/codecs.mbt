@@ -172,7 +172,7 @@ test "a stream of sync-flushed messages, as Discord sends it" {
         for ;; {
           let status = decoder.step_into(chunk, out, end=false)
           chunk = chunk[decoder.last_consumed():]
-          text.write_bytes(Bytes::from_array(out[:decoder.last_produced()]))
+          text.write_bytesview(Bytes::from_array(out[:decoder.last_produced()]))
           if status is NeedMoreInput {
             break
           }

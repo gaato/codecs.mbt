@@ -250,7 +250,7 @@ test "copies from the dictionary wait for room once the ring is full of output" 
     let at = rng.below(3700)
     input.write_bytesview(content[at:at + 300])
   }
-  input.write_bytes(b"\x00\x01\x02 the end")
+  input.write_bytesview(b"\x00\x01\x02 the end")
   let input = input.to_bytes()
   let stream = encode_drive(
     Encoder(window_bits=10, dictionary=dict),

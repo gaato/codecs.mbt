@@ -59,11 +59,11 @@ fn reference_transform(length : Int32, index : Int32, t : Int32) -> Bytes {
     }
   }
   let out = Buffer()
-  out.write_bytes(transform_prefixes[t])
+  out.write_bytesview(transform_prefixes[t])
   for b in word {
     out.write_byte(b.to_byte())
   }
-  out.write_bytes(transform_suffixes[t])
+  out.write_bytesview(transform_suffixes[t])
   out.to_bytes()
 }
 

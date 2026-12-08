@@ -263,7 +263,7 @@ fn run(
       fail("\{@debug.to_string(status)} wrote \{produced} bytes")
     }
     peak = peak.max(decoder.memory_usage())
-    output.write_bytes(Bytes::from_array(out[:produced]))
+    output.write_bytesview(Bytes::from_array(out[:produced]))
     pending = pending[consumed:]
     match status {
       Rows => {

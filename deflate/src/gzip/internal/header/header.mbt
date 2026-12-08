@@ -228,22 +228,22 @@ pub fn build(
     (if name is Some(_) { FNAME } else { 0 }) |
     (if comment is Some(_) { FCOMMENT } else { 0 })
   let out = Buffer()
-  out.write_bytes(b"\x1f\x8b\x08")
+  out.write_bytesview(b"\x1f\x8b\x08")
   out.write_byte(flags.to_byte())
-  out.write_bytes(put_le32(mtime))
+  out.write_bytesview(put_le32(mtime))
   out.write_byte(xfl)
   out.write_byte(os)
   if extra is Some(e) {
     out.write_byte(e.length().to_byte())
     out.write_byte((e.length() >> 8).to_byte())
-    out.write_bytes(e)
+    out.write_bytesview(e)
   }
   if name is Some(n) {
-    out.write_bytes(n)
+    out.write_bytesview(n)
     out.write_byte(b'\x00')
   }
   if comment is Some(c) {
-    out.write_bytes(c)
+    out.write_bytesview(c)
     out.write_byte(b'\x00')
   }
   out.to_bytes()

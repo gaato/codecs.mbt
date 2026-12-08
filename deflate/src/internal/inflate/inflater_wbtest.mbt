@@ -138,7 +138,7 @@ fn decode(inflater : Inflater, stream : Bytes, chunk : Int32) -> Bytes raise {
     }
     let status = inflater.step_into(rest, out, end=pos == stream.length())
     rest = rest[inflater.last_consumed():]
-    got.write_bytes(Bytes::from_array(out[:inflater.last_produced()]))
+    got.write_bytesview(Bytes::from_array(out[:inflater.last_produced()]))
     if status is Done {
       assert_eq(rest.length(), 0)
       assert_eq(pos, stream.length())

@@ -6,12 +6,12 @@ test "matches and hashes end at the last valid bytes on every target" {
     for (name, input) in @seqcases.boundary_inputs() {
       let frame = compress(input, level~)
       assert_true(decompress(frame) == input, msg="\{name} level \{level}")
-      frames.write_bytes(frame)
+      frames.write_bytesview(frame)
       let whole = encode_drive(Encoder(level~), input, next_in=() => 1 << 20, next_out=() => {
         1 << 20
       })
       assert_true(decompress(whole) == input, msg="\{name} unsized \{level}")
-      frames.write_bytes(whole)
+      frames.write_bytesview(whole)
       // Small inputs also cross the 8/16-byte reads one input byte at a
       // time; larger ones split immediately before a cutter boundary.
       let split = encode_drive(

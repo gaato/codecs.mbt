@@ -191,9 +191,9 @@ test "low qualities empty and repeated flushes keep a decodable stream" {
     let stream = Buffer()
     for _ in 0..<2 {
       assert_eq(e.step_into(b"", out, action=Flush), NeedMoreInput)
-      stream.write_bytes(Bytes::from_array(out[:e.last_produced()]))
+      stream.write_bytesview(Bytes::from_array(out[:e.last_produced()]))
     }
-    stream.write_bytes(
+    stream.write_bytesview(
       encode_drive(e, b"abc", next_in=() => 1, next_out=() => 1),
     )
     assert_eq(decompress(stream.to_bytes()), b"abc")

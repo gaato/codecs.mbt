@@ -149,13 +149,13 @@ test "Deflate64 reset forgets a suspended long match and deferred errors drain f
         }
         let status = d.step_into(pending, out, end=pos == cut.length()) catch {
           @codec.CodecError(Truncated, _) => {
-            got.write_bytes(Bytes::from_array(out[:d.last_produced()]))
+            got.write_bytesview(Bytes::from_array(out[:d.last_produced()]))
             break
           }
           err => fail("wrong deferred error: \{Repr(err)}")
         }
         pending = pending[d.last_consumed():]
-        got.write_bytes(Bytes::from_array(out[:d.last_produced()]))
+        got.write_bytesview(Bytes::from_array(out[:d.last_produced()]))
         assert_false(status is Done)
       }
       let bytes = got.to_bytes()

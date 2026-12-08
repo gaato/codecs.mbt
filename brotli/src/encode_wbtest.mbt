@@ -25,10 +25,10 @@ fn far_repeats(rng : Rng) -> Bytes {
   let block = sample_random(rng, 3000)
   let out = Buffer()
   for gap in [500, 1100, 70000, 300000, 1100000] {
-    out.write_bytes(block)
-    out.write_bytes(sample_text(rng, gap))
+    out.write_bytesview(block)
+    out.write_bytesview(sample_text(rng, gap))
   }
-  out.write_bytes(block)
+  out.write_bytesview(block)
   out.to_bytes()
 }
 

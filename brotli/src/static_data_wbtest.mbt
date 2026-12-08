@@ -39,10 +39,10 @@ test "the transforms match RFC 7932 Appendix B" {
   }
   let out = Buffer()
   for i in 0..<NUM_TRANSFORMS {
-    out.write_bytes(transform_prefixes[i])
+    out.write_bytesview(transform_prefixes[i])
     out.write_byte(b'\x00')
     out.write_byte(rfc_type(transform_types[i].to_int()).to_byte())
-    out.write_bytes(transform_suffixes[i])
+    out.write_bytesview(transform_suffixes[i])
     out.write_byte(b'\x00')
   }
   let bytes = out.to_bytes()

@@ -97,9 +97,9 @@ fn decode_png(input : Bytes) -> Decoded raise {
     }
     let status = decoder.step(rest, out.mut_view(), end=true)
     rest = rest[decoder.last_consumed():]
-    output.write_bytes(Bytes::from_array(out[:decoder.last_produced()]))
+    output.write_bytesview(Bytes::from_array(out[:decoder.last_produced()]))
     match status {
-      Rows => rows.write_bytes(Bytes::from_array(out[:decoder.last_produced()]))
+      Rows => rows.write_bytesview(Bytes::from_array(out[:decoder.last_produced()]))
       Metadata =>
         blocks.push(
           (
@@ -186,7 +186,7 @@ fn text_digest(blocks : Array[(String, Bytes)]) -> String {
     for shift in [24, 16, 8, 0] {
       all.write_byte((n >> shift).to_byte())
     }
-    all.write_bytes(bytes)
+    all.write_bytesview(bytes)
   }
   let digest = @codec_harness.sha256(all.to_bytes())
   "text \{blocks.length()} \{digest.clamped_view(end=16)}"

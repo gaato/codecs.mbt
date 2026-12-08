@@ -22,7 +22,7 @@ fn ref_quality_sample(kind : Int32, size : Int32) -> Bytes {
     let mut rng = 1951U
     while out.length() < size {
       rng = rng * 1664525U + 1013904223U
-      out.write_bytes(words[(rng >> 8).reinterpret_as_int() % words.length()])
+      out.write_bytesview(words[(rng >> 8).reinterpret_as_int() % words.length()])
     }
     return out.to_bytes()[:size].to_owned()
   }

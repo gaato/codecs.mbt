@@ -111,7 +111,7 @@ test "decode a gzip stream that arrives in pieces" {
         None
       }
     },
-    bytes => decoded.write_bytes(bytes),
+    bytes => decoded.write_bytesview(bytes),
   )
   assert_eq(decoded.to_bytes(), b"hello")
   // A source with nothing in it is a stream cut short, not an empty one.
@@ -172,15 +172,15 @@ test "flush after each message, then finish the stream" {
   let stream = Buffer()
   for message in [b"{\"op\":10}", b"{\"op\":11}"] {
     let part = Buffer()
-    encode(encoder, message, Flush, out, bytes => part.write_bytes(bytes))
+    encode(encoder, message, Flush, out, bytes => part.write_bytesview(bytes))
     let part = part.to_bytes()
     // A flushed part ends in 00 00 ff ff, and decodes in full on arrival.
     assert_true(part is [.., 0x00, 0x00, 0xff, 0xff])
     assert_true(decoder.step_into(part, decoded, end=false) is NeedMoreInput)
     assert_eq(Bytes::from_array(decoded[:decoder.last_produced()]), message)
-    stream.write_bytes(part)
+    stream.write_bytesview(part)
   }
-  encode(encoder, b"", Finish, out, bytes => stream.write_bytes(bytes))
+  encode(encoder, b"", Finish, out, bytes => stream.write_bytesview(bytes))
   assert_eq(@zlib.decompress(stream.to_bytes()), b"{\"op\":10}{\"op\":11}")
 }
 ```

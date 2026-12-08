@@ -230,7 +230,7 @@ fn adam7_filtered(
         }
       }
       out.write_byte(b'\x00')
-      out.write_bytes(Bytes::from_array(packed(row, depth)[:]))
+      out.write_bytesview(Bytes::from_array(packed(row, depth)[:]))
     }
   }
   out.to_bytes()
@@ -254,7 +254,7 @@ test "decode: interlaced and not, the same image, every depth, every size up to 
         for y in 0..<height {
           plain.write_byte(b'\x00')
           let row = samples[y * width * channels:(y + 1) * width * channels].to_owned()
-          plain.write_bytes(Bytes::from_array(packed(row, depth)[:]))
+          plain.write_bytesview(Bytes::from_array(packed(row, depth)[:]))
         }
         let make = (data : Bytes, interlace : Int32) => {
           let chunks = [
