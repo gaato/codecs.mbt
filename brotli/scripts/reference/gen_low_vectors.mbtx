@@ -13,7 +13,7 @@ fn sample(kind : Int32,size : Int32) -> Bytes {
   if kind==3 {
     let words=[b"The ",b"compression ",b"dictionary ",b"representation ",b"the ",b"a ",b"window ",b"\n",b"{\"key\": [1, 2]} ",b"\xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e ",b"\xc3\xa9\xc3\xa0\xc3\xa8 "]
     let out=Buffer();let mut rng=1951U
-    while out.length()<size {rng=rng*1664525U+1013904223U;out.write_bytes(words[(rng >> 8).reinterpret_as_int()%words.length()])}
+    while out.length()<size {rng=rng*1664525U+1013904223U;out.write_bytesview(words[(rng >> 8).reinterpret_as_int()%words.length()])}
     return out.to_bytes()[:size].to_owned()
   }
   let text=b"hello hello hello, reference Brotli static dictionary compression\n"
