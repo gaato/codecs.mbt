@@ -7,7 +7,7 @@
 // took it 6% faster (bench/, 2026-11-19). Native keeps the plain loop, which
 // GCC vectorizes: C refuses the cast of an Int16 array to bytes that the
 // eight-lane loads need. It is here, with the other SIMD of the match
-// finders, because core's @v128 is experimental.
+// finders, because core's @simd is experimental.
 
 ///|
 /// Moves every position of `table` 32 KiB down: each `v` becomes
@@ -17,13 +17,13 @@ pub fn slide(table : FixedArray[Int16]) -> Unit {
   // v + (-32768) saturated is v - 32768 for v >= 0, and -32768 below.
   let bytes = int16s_as_bytes(table)
   let whole = table.length() / 8 * 8
-  let down = @v128.i16x8_splat(0x8000)
+  let down = @simd.i16x8_splat(0x8000)
   let mut i = 0
   while i < whole {
-    @v128.v128_store(
+    @simd.v128_store(
       bytes,
       2 * i,
-      @v128.i16x8_add_sat_s(@v128.v128_load(bytes, 2 * i), down),
+      @simd.i16x8_add_sat_s(@simd.v128_load(bytes, 2 * i), down),
     )
     i += 8
   }

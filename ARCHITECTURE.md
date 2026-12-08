@@ -125,7 +125,7 @@ The hot loops of the decoders and encoders (bit readers, match copies and
 match finders, Huffman and prefix-code tables, PNG's filters, the CRCs)
 read and write without index checks, and on native and Wasm read four or
 eight bytes at once; JS and Wasm GC read a byte at a time there. A few
-loops run sixteen bytes at a time with core's `@v128`, on native and Wasm
+loops run sixteen bytes at a time with core's `@simd`, on native and Wasm
 only, each in a package of its own beside the plain reference it is tested
 against: the zlib decoder's Adler-32 (`deflate/src/zlib/internal/adler32_fast`),
 PNG's filters (`png/src/internal/filter_fast`), the encoders' match length

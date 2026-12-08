@@ -13,7 +13,7 @@ fn load16(
   proof_require: 0 <= off && off + 16 <= a.length(),
   proof_ensure: _result => true,
 } {
-  @v128.v128_load(a, off)
+  @simd.v128_load(a, off)
 }
 
 ///|
@@ -28,7 +28,7 @@ fn store16(
   proof_require: 0 <= off && off + 16 <= a.length(),
   proof_ensure: true,
 } {
-  @v128.v128_store(a, off, v)
+  @simd.v128_store(a, off, v)
 }
 
 ///|
@@ -42,7 +42,7 @@ fn add16(
   proof_require: true,
   proof_ensure: _result => true,
 } {
-  @v128.i8x16_add(x, y)
+  @simd.i8x16_add(x, y)
 }
 
 ///|
@@ -58,7 +58,7 @@ fn store4(
   proof_require: 0 <= off && off + 4 <= a.length(),
   proof_ensure: true,
 } {
-  @v128.v128_store32_lane(a, off, v, 0)
+  @simd.v128_store32_lane(a, off, v, 0)
 }
 
 ///|
@@ -73,9 +73,9 @@ fn avg16(
   proof_require: true,
   proof_ensure: _result => true,
 } {
-  @v128.i8x16_sub(
-    @v128.i8x16_avgr_u(a, b),
-    @v128.v128_and_(@v128.v128_xor(a, b), @v128.i8x16_splat(b'\x01')),
+  @simd.i8x16_sub(
+    @simd.i8x16_avgr_u(a, b),
+    @simd.v128_and_(@simd.v128_xor(a, b), @simd.i8x16_splat(b'\x01')),
   )
 }
 
@@ -95,20 +95,20 @@ fn paeth16(
   proof_require: true,
   proof_ensure: _result => true,
 } {
-  let a = @v128.i16x8_extend_low_i8x16_u(a)
-  let b = @v128.i16x8_extend_low_i8x16_u(b)
-  let c = @v128.i16x8_extend_low_i8x16_u(c)
+  let a = @simd.i16x8_extend_low_i8x16_u(a)
+  let b = @simd.i16x8_extend_low_i8x16_u(b)
+  let c = @simd.i16x8_extend_low_i8x16_u(c)
   // |p - a| = |b - c|, |p - b| = |a - c| and |p - c| = |a + b - 2c|.
-  let pa = @v128.i16x8_abs(@v128.i16x8_sub(b, c))
-  let pb = @v128.i16x8_abs(@v128.i16x8_sub(a, c))
-  let pc = @v128.i16x8_abs(
-    @v128.i16x8_sub(@v128.i16x8_add(a, b), @v128.i16x8_add(c, c)),
+  let pa = @simd.i16x8_abs(@simd.i16x8_sub(b, c))
+  let pb = @simd.i16x8_abs(@simd.i16x8_sub(a, c))
+  let pc = @simd.i16x8_abs(
+    @simd.i16x8_sub(@simd.i16x8_add(a, b), @simd.i16x8_add(c, c)),
   )
-  let least = @v128.i16x8_min_s(pc, @v128.i16x8_min_s(pa, pb))
-  let nearest = @v128.v128_bitselect(
+  let least = @simd.i16x8_min_s(pc, @simd.i16x8_min_s(pa, pb))
+  let nearest = @simd.v128_bitselect(
     a,
-    @v128.v128_bitselect(b, c, @v128.i16x8_eq(least, pb)),
-    @v128.i16x8_eq(least, pa),
+    @simd.v128_bitselect(b, c, @simd.i16x8_eq(least, pb)),
+    @simd.i16x8_eq(least, pa),
   )
-  @v128.i8x16_narrow_i16x8_u(nearest, nearest)
+  @simd.i8x16_narrow_i16x8_u(nearest, nearest)
 }

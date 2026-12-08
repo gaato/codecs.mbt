@@ -7,6 +7,10 @@ never does. Every breaking change is listed with a migration note.
 
 ## [Unreleased]
 
+### Changed
+
+- **Needs MoonBit newer than 0.10.22**: the SIMD code imports `moonbitlang/core/simd`, the name core gave `moonbitlang/core/v128` after 0.10.22, which has no `@simd`. The output, the errors and the speed are unchanged.
+
 ## [0.1.4] - 2026-11-21
 
 ### Changed

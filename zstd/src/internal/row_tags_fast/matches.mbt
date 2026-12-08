@@ -14,12 +14,12 @@ pub fn matches(
   head : Int32,
   row_log : Int32,
 ) -> UInt64 {
-  let splat = @v128.i8x16_splat(tag)
+  let splat = @simd.i8x16_splat(tag)
   let mut equal = 0UL
   for chunk in 0..<(1 << (row_log - 4)) {
     // The row's 2^row_log >= 16 bytes fit the table; so do these sixteen.
-    let bits = @v128.i8x16_bitmask(
-      @v128.i8x16_eq(@v128.v128_load(tags, base + 16 * chunk), splat),
+    let bits = @simd.i8x16_bitmask(
+      @simd.i8x16_eq(@simd.v128_load(tags, base + 16 * chunk), splat),
     )
     equal = equal | (bits.to_uint64() << (16 * chunk))
   }

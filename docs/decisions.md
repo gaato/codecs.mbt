@@ -30,30 +30,31 @@ otherwise; "five runs" means five alternating runs of each side.
 ## SIMD on native and Wasm only, beside the proved reference
 
 - **Date:** 2026-11-15
-- **Decision:** `@v128` code sits behind
+- **Decision:** `@simd` code sits behind
   `#cfg(any(target="native", target="wasm"))`, in a package of its own next
   to the plain reference, using operations native lowers to few
   instructions.
-- **Reason:** toolchain and measured. On JS, `@v128` falls back to code
+- **Reason:** toolchain and measured. On JS, `@simd` falls back to code
   some 300 times slower than a plain loop; Wasm GC cannot load sixteen
   bytes from an array at once. Adler-32 written with `extmul` and
   `extadd_pairwise` ran 1.7 times as long on x86 as with widening and
   `i32x4_dot_i16x8_s`. `moon prove` refuses SIMD operations, so the proved
-  reference stays as it is. `@v128` is experimental, so each fast package
-  silences the alert for itself only.
-- **Reopen when:** JS or Wasm GC gain a fast `@v128`, or `@v128` changes.
+  reference stays as it is. `@simd` is experimental, so each fast package
+  opts in to it (`allow-experimental-packages`) and silences the alert for
+  itself only.
+- **Reopen when:** JS or Wasm GC gain a fast `@simd`, or `@simd` changes.
 
 ## No carry-less multiplication for CRC-32
 
 - **Date:** 2026-11-15
 - **Decision:** CRC-32 (gzip, PNG) stays a slice-by-8 loop without index
   checks; no PCLMULQDQ.
-- **Reason:** toolchain. Neither `@v128` nor Wasm SIMD has the
+- **Reason:** toolchain. Neither `@simd` nor Wasm SIMD has the
   instruction, so it would take the repository's first C stub, on native
   only, built with x86's `-mpclmul`, with its own CPU check, a fallback,
   and another path for arm64. The CRC is about 4% of decoding PNG's
   benchmark image.
-- **Reopen when:** `@v128` or Wasm gains carry-less multiplication.
+- **Reopen when:** `@simd` or Wasm gains carry-less multiplication.
 
 ## No margin after the Zstandard decoder's ring
 

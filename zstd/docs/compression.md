@@ -233,7 +233,7 @@ The parser above is the same; only the search behind it changes.
   and last 32 are inserted. While skipping an incompressible stretch,
   only searched positions are.
 - **Search.** The row's tags are compared with the position's, sixteen at
-  a time with `@v128` on native and Wasm (`internal/row_tags_fast`), and
+  a time with `@simd` on native and Wasm (`internal/row_tags_fast`), and
   the matching slots are examined newest first, at most
   `2^min(searchLog, rowLog)` of them, each through the same four-byte tail
   check and match length as a chain candidate. The first candidate out of

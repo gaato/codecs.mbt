@@ -42,11 +42,11 @@
   still trap. Compare bounds that can come near the largest `Int` as
   differences (`n - i >= 8`, not `i + 8 <= n`), so the index cannot wrap
   past the check.
-- Wide reads (four or eight bytes) and `@v128` go behind
+- Wide reads (four or eight bytes) and `@simd` go behind
   `#cfg(any(target="native", target="wasm"))`; the other targets keep a
   byte loop. SIMD goes in a package of its own beside the plain or proved
   reference, with tests comparing the two at every alignment, because
-  `moon prove` refuses SIMD operations and `@v128` is experimental. A
+  `moon prove` refuses SIMD operations and `@simd` is experimental. A
   proved function made faster keeps its proof.
 - A change helps one backend and slows another more often than not, so
   measure it on all four targets, with `taskset` as bench/README.md says,

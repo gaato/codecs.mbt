@@ -42,7 +42,7 @@ pub fn unfilter(
 
 ///|
 /// Reverses filter type `kind` on the current row `cur` against the row
-/// above, `prev`: `@filter.unfilter` itself. On JS @v128 falls back to code
+/// above, `prev`: `@filter.unfilter` itself. On JS @simd falls back to code
 /// some 300 times slower, and Wasm GC cannot load sixteen bytes at once.
 #cfg(not(any(target="native", target="wasm")))
 pub fn unfilter(
