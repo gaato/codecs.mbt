@@ -119,7 +119,7 @@ test "a block ends when its sequences fill the store" {
       }
       ignore(d.step_into(input[pos:], room, action=Finish))
       pos += d.last_consumed()
-      out.write_bytes(Bytes::from_array(room[:d.last_produced()]))
+      out.write_bytesview(Bytes::from_array(room[:d.last_produced()]))
     }
     assert_eq(most, d.seq_cap, msg="level \{level}")
     assert_true(blocks > 1)

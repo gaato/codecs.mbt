@@ -103,7 +103,7 @@ pub fn[S : Stepper] drive(
       fail("memory \{now} over the limit \{limit}")
     }
     peak = peak.max(now)
-    output.write_bytes(step.produced)
+    output.write_bytesview(step.produced)
     pending = pending[step.consumed:]
     match step.stop {
       Raised(kind, message) => {

@@ -111,7 +111,7 @@ test "decode a stream chunk by chunk" {
   let stream = @lzw.compress(b"a strip of a TIFF image", tiff)
   let decoded = Buffer()
   let pieces = [stream[:5].to_owned(), stream[5:].to_owned()]
-  decode_all(tiff, pieces_of(pieces), bytes => decoded.write_bytes(bytes))
+  decode_all(tiff, pieces_of(pieces), bytes => decoded.write_bytesview(bytes))
   assert_eq(decoded.to_bytes(), b"a strip of a TIFF image")
 }
 ```

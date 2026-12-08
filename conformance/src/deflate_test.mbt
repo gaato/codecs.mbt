@@ -103,7 +103,7 @@ test "zlib-stream as Discord sends it: each message comes out whole, without end
           )
           rest = rest[@codec_bytes.Decode::last_consumed(decoder):]
           let produced = @codec_bytes.Decode::last_produced(decoder)
-          text.write_bytes(Bytes::from_array(out[:produced]))
+          text.write_bytesview(Bytes::from_array(out[:produced]))
           match status {
             NeedMoreInput => break
             NeedMoreOutput => ()

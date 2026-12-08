@@ -75,7 +75,7 @@ fn[D : @codec_bytes.Decode] decode_with(
   for ;; {
     let status = d.step(rest, out.mut_view(), end=true)
     rest = rest[d.last_consumed():]
-    decoded.write_bytes(Bytes::from_array(out[:d.last_produced()]))
+    decoded.write_bytesview(Bytes::from_array(out[:d.last_produced()]))
     if status is Done {
       return decoded.to_bytes()
     }
@@ -94,7 +94,7 @@ fn[E : @codec_bytes.Encode] encode_with(
   for ;; {
     let status = e.step(rest, out.mut_view(), action=Finish)
     rest = rest[e.last_consumed():]
-    encoded.write_bytes(Bytes::from_array(out[:e.last_produced()]))
+    encoded.write_bytesview(Bytes::from_array(out[:e.last_produced()]))
     if status is Done {
       return encoded.to_bytes()
     }

@@ -92,12 +92,12 @@ test "the dictionary goes out of reach a window past it" {
   let raw = Dictionary::raw(dict_bytes("raw"))
   let input = Buffer()
   for named in dict_inputs() {
-    input.write_bytes(named.1)
+    input.write_bytesview(named.1)
   }
   let one = input.to_bytes()
   let long = Buffer()
   while long.length() < 1200000 {
-    long.write_bytes(one)
+    long.write_bytesview(one)
   }
   let long = long.to_bytes()
   for level in [1, 3, 5] {

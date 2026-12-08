@@ -72,8 +72,8 @@ fn png_damage_parse(seed : Bytes) -> Array[PngDamageChunk] {
 ///|
 fn png_damage_write_chunk(out : Buffer, chunk : PngDamageChunk) -> Unit {
   png_damage_write_u32(out, chunk.data.length().reinterpret_as_uint())
-  out.write_bytes(chunk.ty)
-  out.write_bytes(chunk.data)
+  out.write_bytesview(chunk.ty)
+  out.write_bytesview(chunk.data)
   png_damage_write_u32(out, @codecs.crc32([chunk.ty[:], chunk.data[:]]))
 }
 
@@ -81,7 +81,7 @@ fn png_damage_write_chunk(out : Buffer, chunk : PngDamageChunk) -> Unit {
 /// A PNG of the chunks, with their CRCs.
 fn png_damage_build(chunks : ArrayView[PngDamageChunk]) -> Bytes {
   let out = Buffer()
-  out.write_bytes(b"\x89PNG\r\n\x1a\n")
+  out.write_bytesview(b"\x89PNG\r\n\x1a\n")
   for chunk in chunks {
     png_damage_write_chunk(out, chunk)
   }
@@ -199,7 +199,7 @@ pub fn png_damage(seed : Bytes, seed_index : Int32) -> Array[PngDamageCase] {
     let name = @utf8.decode_lossy(chunks[k].ty)
     // A wrong CRC.
     let out = Buffer()
-    out.write_bytes(b"\x89PNG\r\n\x1a\n")
+    out.write_bytesview(b"\x89PNG\r\n\x1a\n")
     let mut crc_at = 0
     for j, c in chunks {
       png_damage_write_chunk(out, c)
@@ -266,7 +266,7 @@ pub fn png_damage(seed : Bytes, seed_index : Int32) -> Array[PngDamageCase] {
   let idat = {
     let out = Buffer()
     for k in first..<=last {
-      out.write_bytes(chunks[k].data)
+      out.write_bytesview(chunks[k].data)
     }
     out.to_bytes()
   }

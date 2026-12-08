@@ -18,7 +18,7 @@ fn[E : @codec_bytes.Encode] finish_after_reset(
   for ;; {
     let status = encoder.step(input[pos:], room.mut_view(), action=Finish)
     pos += encoder.last_consumed()
-    out.write_bytes(Bytes::from_array(room[:encoder.last_produced()]))
+    out.write_bytesview(Bytes::from_array(room[:encoder.last_produced()]))
     match status {
       Done => {
         assert_eq(pos, input.length())

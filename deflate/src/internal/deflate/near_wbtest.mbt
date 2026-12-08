@@ -37,7 +37,7 @@ test "near-optimal state stays bounded while a split rewinds cached matches" {
       }
       ignore(d.step_into(input[pos:], room, action=Finish))
       pos += d.last_consumed()
-      out.write_bytes(Bytes::from_array(room[:d.last_produced()]))
+      out.write_bytesview(Bytes::from_array(room[:d.last_produced()]))
     }
     assert_true(rewound, msg="level \{level} did not exercise rewinding")
     assert_true(blocks > 1)

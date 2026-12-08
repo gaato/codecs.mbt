@@ -100,7 +100,7 @@ test "decode a stream chunk by chunk" {
     pieces_of([
       b"\xff\x06\x00\x00sNa", b"PpY\x01\x09\x00\x00\xbb\x1f", b"\x1c\x19hello",
     ]),
-    bytes => decoded.write_bytes(bytes),
+    bytes => decoded.write_bytesview(bytes),
   )
   assert_eq(decoded.to_bytes(), b"hello")
 }

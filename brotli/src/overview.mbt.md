@@ -87,7 +87,7 @@ fn pieces_of(pieces : Array[Bytes]) -> () -> Bytes? {
 test "decode a stream chunk by chunk" {
   let decoded = Buffer()
   decode_all(pieces_of([b"\x0b\x02", b"\x80hel", b"lo\x03"]), bytes => {
-    decoded.write_bytes(bytes)
+    decoded.write_bytesview(bytes)
   })
   assert_eq(decoded.to_bytes(), b"hello")
 }
@@ -136,7 +136,7 @@ fn encode_parts(read : () -> Bytes?, write : (Bytes) -> Unit) -> Unit {
 test "encode a stream part by part" {
   let encoded = Buffer()
   encode_parts(pieces_of([b"<html>", b"<body>hello</body>", b"</html>"]), bytes => {
-    encoded.write_bytes(bytes)
+    encoded.write_bytesview(bytes)
   })
   let decoded = @brotli.decompress(encoded.to_bytes())
   assert_eq(decoded, b"<html><body>hello</body></html>")

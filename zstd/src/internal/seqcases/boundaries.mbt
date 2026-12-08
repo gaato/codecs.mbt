@@ -161,7 +161,7 @@ fn window_frame(
     } else {
       chain.find(data, data.length(), writer.repeats, block)
     }
-    plain.write_bytes(Bytes::from_array(data))
+    plain.write_bytesview(Bytes::from_array(data))
     let last = index == chunks.length() - 1
     // Incompressible 1 KiB cannot have a compressed body larger
     // than its window. Raw blocks preserve the writer's state.

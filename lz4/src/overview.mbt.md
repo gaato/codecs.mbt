@@ -96,7 +96,7 @@ test "decode a stream chunk by chunk" {
   let frame = @lz4.compress(b"one frame, then the next")
   let decoded = Buffer()
   let pieces = [frame[:9].to_owned(), frame[9:].to_owned(), frame]
-  decode_all(pieces_of(pieces), bytes => decoded.write_bytes(bytes))
+  decode_all(pieces_of(pieces), bytes => decoded.write_bytesview(bytes))
   assert_eq(
     decoded.to_bytes(),
     b"one frame, then the nextone frame, then the next",

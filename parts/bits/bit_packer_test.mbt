@@ -113,11 +113,11 @@ test "random writes of up to 32 bits match the packing bit by bit" {
       }
       // Hand out what is complete now and then.
       if rng.below(10) == 0 {
-        out.write_bytes(take(w, 1 + rng.below(7)))
+        out.write_bytesview(take(w, 1 + rng.below(7)))
       }
     }
     w.align()
-    out.write_bytes(take(w, 1 + round))
+    out.write_bytesview(take(w, 1 + round))
     assert_eq(out.to_bytes(), pack(bits))
   }
 }
@@ -345,7 +345,7 @@ test "partial drains between writes hand out the bits in order" {
       }
     }
     w.write_end_mark()
-    out.write_bytes(take(w, 3))
+    out.write_bytesview(take(w, 3))
     bits.push(true)
     while bits.length() % 8 != 0 {
       bits.push(false)

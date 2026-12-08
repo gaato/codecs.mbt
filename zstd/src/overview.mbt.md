@@ -95,7 +95,7 @@ test "decode a stream chunk by chunk" {
     pieces_of([
       b"\x28\xb5\x2f", b"\xfd\x20\x05\x29\x00\x00\x68", b"\x65\x6c\x6c\x6f",
     ]),
-    bytes => decoded.write_bytes(bytes),
+    bytes => decoded.write_bytesview(bytes),
   )
   assert_eq(decoded.to_bytes(), b"hello")
 }
@@ -145,7 +145,7 @@ fn encode_parts(read : () -> Bytes?, write : (Bytes) -> Unit) -> Unit raise {
 test "encode a stream part by part" {
   let encoded = Buffer()
   encode_parts(pieces_of([b"<html>", b"<body>hello</body>", b"</html>"]), bytes => {
-    encoded.write_bytes(bytes)
+    encoded.write_bytesview(bytes)
   })
   let decoded = @zstd.decompress(encoded.to_bytes())
   assert_eq(decoded, b"<html><body>hello</body></html>")

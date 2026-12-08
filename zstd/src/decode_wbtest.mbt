@@ -309,7 +309,7 @@ test "until=EndOfMember stops after the first frame and leaves the rest" {
     let chunk = both[taken:(taken + 1).min(both.length())]
     let status = decoder.step_into(chunk, out, end=false)
     taken += decoder.last_consumed()
-    got.write_bytes(Bytes::from_array(out[:decoder.last_produced()]))
+    got.write_bytesview(Bytes::from_array(out[:decoder.last_produced()]))
     if status is Done {
       break
     }
@@ -437,7 +437,7 @@ fn run_to_error(
       status => (Some(status), None)
     }
     taken += decoder.last_consumed()
-    got.write_bytes(Bytes::from_array(out[:decoder.last_produced()]))
+    got.write_bytesview(Bytes::from_array(out[:decoder.last_produced()]))
     if error is Some(kind) {
       // The error sticks, and the steps after it take and give nothing.
       let again = try decoder.step_into(b"junk", out, end=true) catch {

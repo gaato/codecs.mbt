@@ -271,8 +271,8 @@ test "metadata meta-blocks are skipped as they arrive, none of them held" {
     .bits(24, size - 1)
     .finish()
   let stream = Buffer()
-  stream.write_bytes(header)
-  stream.write_bytes(Bytes::make(size, b'\x5a'))
+  stream.write_bytesview(header)
+  stream.write_bytesview(Bytes::make(size, b'\x5a'))
   stream.write_byte(b'\x03')
   let stream = stream.to_bytes()
   let decoder = Decoder(max_window_bits=16)
@@ -296,7 +296,7 @@ test "with a dictionary, the encoder's memory stays within its bound after every
   while input.length() < 300000 {
     let at = rng.below(99000)
     input.write_bytesview(content[at:at + 1000])
-    input.write_bytes(sample_random(rng, 50))
+    input.write_bytesview(sample_random(rng, 50))
   }
   let input = input.to_bytes()
   for w in [10, 16, 22] {

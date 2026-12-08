@@ -649,7 +649,7 @@ test "step_into writes what step writes, into a whole array" {
           let out = FixedArray::make(room.max(decoder.room_needed()), b'\x00')
           let status = decoder.step_into(rest, out, end=true)
           rest = rest[decoder.last_consumed():]
-          rows.write_bytes(Bytes::from_array(out[:decoder.last_produced()]))
+          rows.write_bytesview(Bytes::from_array(out[:decoder.last_produced()]))
           if status is Done {
             break
           }

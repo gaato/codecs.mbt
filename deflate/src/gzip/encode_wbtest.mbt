@@ -251,7 +251,7 @@ test "a flush makes the stream so far decode to the input so far" {
       encoder.step_into(input[pos:cut], out, action=Flush),
       NeedMoreInput,
     )
-    stream.write_bytes(Bytes::from_array(out[:encoder.last_produced()]))
+    stream.write_bytesview(Bytes::from_array(out[:encoder.last_produced()]))
     let decoder = Decoder()
     let decoded = FixedArray::make(1 << 17, b'\x00')
     let so_far = stream.to_bytes()
@@ -264,7 +264,7 @@ test "a flush makes the stream so far decode to the input so far" {
     pos = cut
   }
   assert_eq(encoder.step_into(b"", out, action=Finish), Done)
-  stream.write_bytes(Bytes::from_array(out[:encoder.last_produced()]))
+  stream.write_bytesview(Bytes::from_array(out[:encoder.last_produced()]))
   assert_eq(decompress(stream.to_bytes()), input)
 }
 

@@ -125,7 +125,7 @@ test "drive a decoder through the contract" {
   let decoder : Identity = { taken: 0, written: 0, }
   let decoded = Buffer()
   decode_all(decoder, pieces_of([b"hel", b"lo"]), bytes => {
-    decoded.write_bytes(bytes)
+    decoded.write_bytesview(bytes)
   })
   assert_eq(decoded.to_bytes(), b"hello")
 }
