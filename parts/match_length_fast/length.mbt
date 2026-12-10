@@ -15,8 +15,8 @@ pub fn length(
   // an `end` within 16 of it.
   while end - p - n >= 16 {
     // q < p and sixteen bytes remain at p + n: both loads fit valid data.
-    let equal = @v128.i8x16_bitmask(
-      @v128.i8x16_eq(@v128.v128_load(data, p + n), @v128.v128_load(data, q + n)),
+    let equal = @simd.i8x16_bitmask(
+      @simd.i8x16_eq(@simd.v128_load(data, p + n), @simd.v128_load(data, q + n)),
     )
     if equal != 65535 {
       return n + (equal ^ 65535).ctz()

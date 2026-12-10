@@ -56,7 +56,7 @@ pub fn update(adler : UInt32, data : ArrayView[Byte]) -> UInt32 {
     let end = if n - i < NMAX { n } else { i + NMAX }
     let simd_end = end - ((end - i) & 15)
     let bytes = (simd_end - i).reinterpret_as_uint()
-    let zero = @v128.i32x4_splat(0)
+    let zero = @simd.i32x4_splat(0)
     let mut s1 = zero
     let mut ps = zero
     let mut s2 = zero
@@ -65,18 +65,18 @@ pub fn update(adler : UInt32, data : ArrayView[Byte]) -> UInt32 {
     while i < simd_end {
       // i is a group boundary and i + 16 <= simd_end <= data.length().
       let x = data.unsafe_extract_v128_aligned(i)
-      let lo = @v128.i16x8_extend_low_i8x16_u(x)
-      let hi = @v128.i16x8_extend_high_i8x16_u(x)
-      ps = @v128.i32x4_add(ps, s1)
-      s1 = @v128.i32x4_add(
+      let lo = @simd.i16x8_extend_low_i8x16_u(x)
+      let hi = @simd.i16x8_extend_high_i8x16_u(x)
+      ps = @simd.i32x4_add(ps, s1)
+      s1 = @simd.i32x4_add(
         s1,
-        @v128.i32x4_dot_i16x8_s(@v128.i16x8_add(lo, hi), ones),
+        @simd.i32x4_dot_i16x8_s(@simd.i16x8_add(lo, hi), ones),
       )
-      s2 = @v128.i32x4_add(
+      s2 = @simd.i32x4_add(
         s2,
-        @v128.i32x4_add(
-          @v128.i32x4_dot_i16x8_s(lo, weights_lo),
-          @v128.i32x4_dot_i16x8_s(hi, weights_hi),
+        @simd.i32x4_add(
+          @simd.i32x4_dot_i16x8_s(lo, weights_lo),
+          @simd.i32x4_dot_i16x8_s(hi, weights_hi),
         ),
       )
       i += 16
@@ -96,29 +96,29 @@ pub fn update(adler : UInt32, data : ArrayView[Byte]) -> UInt32 {
 
 ///|
 #cfg(any(target="native", target="wasm"))
-let weights_lo : V128 = @v128.i16x8_const(16, 15, 14, 13, 12, 11, 10, 9)
+let weights_lo : V128 = @simd.i16x8_const(16, 15, 14, 13, 12, 11, 10, 9)
 
 ///|
 #cfg(any(target="native", target="wasm"))
-let weights_hi : V128 = @v128.i16x8_const(8, 7, 6, 5, 4, 3, 2, 1)
+let weights_hi : V128 = @simd.i16x8_const(8, 7, 6, 5, 4, 3, 2, 1)
 
 ///|
 #cfg(any(target="native", target="wasm"))
-let ones : V128 = @v128.i16x8_splat(1)
+let ones : V128 = @simd.i16x8_splat(1)
 
 ///|
 #cfg(any(target="native", target="wasm"))
 /// The four 32-bit lanes of `v`, summed.
 fn lanes_sum(v : V128) -> UInt32 {
-  @v128.i32x4_extract_lane(v, 0) +
-  @v128.i32x4_extract_lane(v, 1) +
-  @v128.i32x4_extract_lane(v, 2) +
-  @v128.i32x4_extract_lane(v, 3)
+  @simd.i32x4_extract_lane(v, 0) +
+  @simd.i32x4_extract_lane(v, 1) +
+  @simd.i32x4_extract_lane(v, 2) +
+  @simd.i32x4_extract_lane(v, 3)
 }
 
 ///|
 /// The Adler-32 of the data so far, `adler`, extended by `data`:
-/// `@adler32.update` itself, a byte at a time. On JS, where @v128 falls back
+/// `@adler32.update` itself, a byte at a time. On JS, where @simd falls back
 /// to code some 300 times slower, unrolling 16 bytes at a time left
 /// codec_bench's PNG decode as fast as before (5.62 against 5.61 ms); on
 /// Wasm GC, which cannot load 16 bytes at once, unrolling made Adler-32 20%
