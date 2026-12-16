@@ -26,9 +26,7 @@ pub fn raw_compress_bound(Int64) -> Int64
 // Errors
 
 // Types and methods
-pub struct Decoder {
-  // private fields
-}
+type Decoder
 pub fn Decoder::Decoder(until? : @codec_bytes.Until, verify_checksums? : Bool) -> Self
 pub fn Decoder::is_finished(Self) -> Bool
 pub fn Decoder::last_consumed(Self) -> Int32
@@ -38,9 +36,7 @@ pub fn Decoder::reset(Self) -> Unit
 pub fn Decoder::step(Self, BytesView, MutArrayView[Byte], end~ : Bool) -> @codec_bytes.Status raise @codec.CodecError
 pub impl @codec_bytes.Decode for Decoder
 
-pub struct Encoder {
-  // private fields
-}
+type Encoder
 pub fn Encoder::Encoder() -> Self
 pub fn Encoder::is_finished(Self) -> Bool
 pub fn Encoder::last_consumed(Self) -> Int32

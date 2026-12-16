@@ -6,9 +6,7 @@ package "gaato/brotli/internal/bits"
 // Errors
 
 // Types and methods
-pub struct BitPacker {
-  // private fields
-}
+type BitPacker
 pub fn BitPacker::BitPacker() -> Self
 pub fn BitPacker::align(Self) -> Unit
 pub fn BitPacker::buffered(Self) -> Int32
@@ -26,9 +24,7 @@ pub fn BitPacker::write_bytes(Self, FixedArray[Byte], Int32, Int32) -> Unit
 pub fn BitPacker::write_end_mark(Self) -> Unit
 pub fn BitPacker::write_pending(Self, Self) -> Unit
 
-pub struct Mark {
-  // private fields
-}
+type Mark
 
 // Type aliases
 

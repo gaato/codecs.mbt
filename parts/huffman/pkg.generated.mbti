@@ -13,16 +13,12 @@ pub fn reverse_bits(Int32, Int32) -> Int32
 // Errors
 
 // Types and methods
-pub struct Builder {
-  // private fields
-}
+type Builder
 pub fn Builder::Builder(root_bits~ : Int32, max_alphabet~ : Int32) -> Self
 pub fn Builder::build(Self, FixedArray[UInt16], Int32, FixedArray[Int32], Int32, invalid~ : UInt16) -> Int32
 pub fn Builder::memory_usage(Self) -> Int32
 
-pub struct CodeMaker {
-  // private fields
-}
+type CodeMaker
 pub fn CodeMaker::CodeMaker(max_alphabet~ : Int32) -> Self
 pub fn CodeMaker::make(Self, FixedArray[Int32], Int32, Int32, FixedArray[Int32], FixedArray[Int32]) -> Unit
 pub fn CodeMaker::memory_usage(Self) -> Int32

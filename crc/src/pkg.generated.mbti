@@ -34,9 +34,7 @@ pub fn Crc::new(width~ : Int32, poly~ : UInt64, init? : UInt64, reflect_in? : Bo
 pub fn Crc::try_new(width~ : Int32, poly~ : UInt64, init? : UInt64, reflect_in? : Bool, reflect_out? : Bool, xor_out? : UInt64) -> Result[Self, String]
 pub fn Crc::update(Self, UInt64, BytesView) -> UInt64
 
-pub struct Digest {
-  // private fields
-}
+type Digest
 pub fn Digest::reset(Self) -> Unit
 pub fn Digest::value(Self) -> UInt64
 pub fn Digest::write(Self, BytesView) -> Unit

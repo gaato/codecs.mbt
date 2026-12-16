@@ -15,13 +15,13 @@ const BUCKET_SIZE : Int32 = 4
 ///|
 /// The hash table of a match finder: a fixed `BUCKET_SIZE << hash_bits`
 /// positions, whatever the buffer size.
-pub struct Matcher {
-  priv hash_bits : Int32
+struct Matcher {
+  hash_bits : Int32
   // Positions plus one, newest first in each bucket; 0 is empty.
-  priv table : FixedArray[Int32]
+  table : FixedArray[Int32]
   // Positions below `next` have been hashed, as far as the data allowed.
-  priv mut next : Int32
-  priv mut distance : Int32
+  mut next : Int32
+  mut distance : Int32
 }
 
 ///|

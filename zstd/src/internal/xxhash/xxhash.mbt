@@ -19,11 +19,11 @@ const PRIME64_5 : UInt64 = 0x27D4EB2F165667C5
 ///|
 /// An XXH64 digest in progress: four lane accumulators, the bytes of an
 /// unfinished 32-byte stripe, and the length so far.
-pub struct Xxh64 {
-  priv acc : FixedArray[UInt64]
-  priv stripe : FixedArray[Byte]
-  priv mut stripe_len : Int32
-  priv mut total : UInt64
+struct Xxh64 {
+  acc : FixedArray[UInt64]
+  stripe : FixedArray[Byte]
+  mut stripe_len : Int32
+  mut total : UInt64
 }
 
 ///|

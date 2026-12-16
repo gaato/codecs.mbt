@@ -11,9 +11,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Inflater {
-  // private fields
-}
+type Inflater
 pub fn Inflater::at_block_boundary(Self) -> Bool
 pub fn Inflater::dictionary(Self) -> BytesView
 pub fn Inflater::kept_bytes(Self) -> Int32

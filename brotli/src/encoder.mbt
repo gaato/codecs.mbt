@@ -19,52 +19,52 @@ const INITIAL_BUFFER : Int32 = 1024
 /// static dictionary and context modelling; 10..11 use a binary tree and
 /// cost-based parsing with histogram clustering. Input and output chunks may
 /// have any size; memory stays within `encoder_memory_bound`.
-pub struct Encoder {
+struct Encoder {
   // The LZ77 dictionary matches may copy from.
-  priv dictionary : Dictionary?
-  priv window_bits : Int32
+  dictionary : Dictionary?
+  window_bits : Int32
   // The longest distance: the window less 16 bytes (section 9.1).
-  priv max_distance : Int32
+  max_distance : Int32
   // The input buffer: `data[0..data_len)` is past input (the window) up to
   // `block_start`, then input not encoded yet. It grows up to `data_max`,
   // then slides down.
-  priv mut data : FixedArray[Byte]
-  priv mut data_len : Int32
-  priv mut block_start : Int32
-  priv data_max : Int32
-  priv matcher : @lz77.Matcher
+  mut data : FixedArray[Byte]
+  mut data_len : Int32
+  mut block_start : Int32
+  data_max : Int32
+  matcher : @lz77.Matcher
   // The distance of the latest `longest_match`.
-  priv mut found_dist : Int32
-  priv meta_block : MetaBlock
+  mut found_dist : Int32
+  meta_block : MetaBlock
   // The last four distances, as the decoder keeps them.
-  priv dist_ring : FixedArray[Int32]
-  priv mut dist_ring_index : Int32
+  dist_ring : FixedArray[Int32]
+  mut dist_ring_index : Int32
   // Output: complete bytes of `writer` wait for the caller.
-  priv writer : @bits.BitPacker
-  priv mut header_written : Bool
-  priv mut flush_requested : Bool
-  priv mut finish_requested : Bool
-  priv mut emitted_final : Bool
-  priv mut done : Bool
-  priv mut step_consumed : Int32
-  priv mut step_produced : Int32
+  writer : @bits.BitPacker
+  mut header_written : Bool
+  mut flush_requested : Bool
+  mut finish_requested : Bool
+  mut emitted_final : Bool
+  mut done : Bool
+  mut step_consumed : Int32
+  mut step_produced : Int32
   // Keep quality 4's hot fields at their existing offsets.
-  priv quality : Int32
-  priv size_hint : Int64
-  priv mut ref_hint : Int64
-  priv mut ref_hasher : RefHasher?
-  priv ref_commands : Array[RefCommand]?
-  priv ref_distances : FixedArray[Int32]
-  priv ref_saved_distances : FixedArray[Int32]
-  priv mut ref_batch : FixedArray[Byte]
-  priv mut ref_ring : FixedArray[Byte]
-  priv mut ref_batch_len : Int32
-  priv mut ref_batch_pos : Int32
-  priv mut ref_processed : Int32
-  priv mut ref_offset : Int64
-  priv mut ref_insert : Int32
-  priv mut ref_literals : Int32
-  priv mut arena : EncoderArena?
+  quality : Int32
+  size_hint : Int64
+  mut ref_hint : Int64
+  mut ref_hasher : RefHasher?
+  ref_commands : Array[RefCommand]?
+  ref_distances : FixedArray[Int32]
+  ref_saved_distances : FixedArray[Int32]
+  mut ref_batch : FixedArray[Byte]
+  mut ref_ring : FixedArray[Byte]
+  mut ref_batch_len : Int32
+  mut ref_batch_pos : Int32
+  mut ref_processed : Int32
+  mut ref_offset : Int64
+  mut ref_insert : Int32
+  mut ref_literals : Int32
+  mut arena : EncoderArena?
 }
 
 ///|

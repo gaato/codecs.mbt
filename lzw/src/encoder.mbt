@@ -12,40 +12,40 @@ const CHECK_GAP : Int32 = 10000
 
 ///|
 /// A streaming LZW encoder for one of the formats of `Format`.
-pub struct Encoder {
-  priv format : Format
+struct Encoder {
+  format : Format
   // The table: keys `code << 8 | byte` (-1 for none) and their codes.
-  priv keys : FixedArray[Int32]
-  priv vals : FixedArray[UInt16]
-  priv mask : Int32
-  priv shift : Int32
+  keys : FixedArray[Int32]
+  vals : FixedArray[UInt16]
+  mask : Int32
+  shift : Int32
   // Codes defined so far and the width; codes written since the last clear.
-  priv mut next : Int32
-  priv mut bits : Int32
-  priv mut codes : Int32
+  mut next : Int32
+  mut bits : Int32
+  mut codes : Int32
   // The string being matched, as a code, or -1 before the first byte.
-  priv mut current : Int32
+  mut current : Int32
   // Bits not yet written, and .Z's run of codes since its last padding.
-  priv mut acc : UInt32
-  priv mut nbits : Int32
-  priv mut run : Int32
+  mut acc : UInt32
+  mut nbits : Int32
+  mut run : Int32
   // .Z's ratio check, once the table is full.
-  priv mut taken : Int64
-  priv mut written : Int64
-  priv mut checkpoint : Int64
-  priv mut ratio : Int64
+  mut taken : Int64
+  mut written : Int64
+  mut checkpoint : Int64
+  mut ratio : Int64
   // Output waiting: `out[out_pos:out_len]`.
-  priv out : FixedArray[Byte]
-  priv mut out_pos : Int32
-  priv mut out_len : Int32
-  priv mut started : Bool
-  priv mut finished : Bool
-  priv mut done : Bool
-  priv mut failure : @codec.CodecError?
+  out : FixedArray[Byte]
+  mut out_pos : Int32
+  mut out_len : Int32
+  mut started : Bool
+  mut finished : Bool
+  mut done : Bool
+  mut failure : @codec.CodecError?
   // An error found with output still waiting: raised once it is handed out.
-  priv mut pending : @codec.CodecError?
-  priv mut consumed : Int32
-  priv mut produced : Int32
+  mut pending : @codec.CodecError?
+  mut consumed : Int32
+  mut produced : Int32
 }
 
 ///|

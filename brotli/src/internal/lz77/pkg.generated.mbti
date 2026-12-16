@@ -11,9 +11,7 @@ pub fn match_length(FixedArray[Byte], Int32, Int32, Int32) -> Int32
 // Errors
 
 // Types and methods
-pub struct Matcher {
-  // private fields
-}
+type Matcher
 pub fn Matcher::Matcher(hash_bits? : Int32) -> Self
 pub fn Matcher::capacity(Self) -> Int32
 pub fn Matcher::distance(Self) -> Int32

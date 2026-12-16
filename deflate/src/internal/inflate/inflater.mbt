@@ -79,71 +79,71 @@ priv suberror Stop {
 /// Deflate64 decoder, that ends right after the final block. It holds the
 /// 32 KiB or 64 KiB window and the tables of the current block,
 /// never the whole input or output.
-pub struct Inflater {
-  priv deflate64 : Bool
-  priv window_size : Int32
-  priv window_mask : Int32
-  priv distance_symbols : Int32
-  priv literal_alphabet : Alphabet
-  priv distance_alphabet : Alphabet
-  priv fixed_lit : FixedArray[Int32]
-  priv fixed_dist : FixedArray[Int32]
-  priv mut copy_left : Int32
-  priv mut copy_distance : Int32
+struct Inflater {
+  deflate64 : Bool
+  window_size : Int32
+  window_mask : Int32
+  distance_symbols : Int32
+  literal_alphabet : Alphabet
+  distance_alphabet : Alphabet
+  fixed_lit : FixedArray[Int32]
+  fixed_dist : FixedArray[Int32]
+  mut copy_left : Int32
+  mut copy_distance : Int32
   // Bit reader. `acc` holds `nbits` unread bits, least significant first,
   // and zeros above them; they come from `stash` and then from `view`.
-  priv mut acc : Int32
-  priv mut nbits : Int32
-  priv stash : FixedArray[Byte]
-  priv mut stash_len : Int32
-  priv mut stash_pos : Int32
-  priv mut view : BytesView
-  priv mut in_pos : Int32
+  mut acc : Int32
+  mut nbits : Int32
+  stash : FixedArray[Byte]
+  mut stash_len : Int32
+  mut stash_pos : Int32
+  mut view : BytesView
+  mut in_pos : Int32
   // The bit reader at the start of the current unit.
-  priv mut save_acc : Int32
-  priv mut save_nbits : Int32
-  priv mut save_stash_pos : Int32
-  priv mut save_in_pos : Int32
+  mut save_acc : Int32
+  mut save_nbits : Int32
+  mut save_stash_pos : Int32
+  mut save_in_pos : Int32
   // The caller's output for the current step.
-  priv mut out : MutArrayView[Byte]
-  priv mut fixed_out : FixedArray[Byte]?
-  priv mut out_pos : Int32
-  priv empty_out : FixedArray[Byte]
+  mut out : MutArrayView[Byte]
+  mut fixed_out : FixedArray[Byte]?
+  mut out_pos : Int32
+  empty_out : FixedArray[Byte]
   // The window: `pending` bytes before `wpos` are not handed out yet, and
   // `filled` is how far back a distance may reach into the output,
   // min(output, window_size). Before the window wraps, `wpos` is output so far.
-  priv ring : FixedArray[Byte]
-  priv mut wpos : Int32
-  priv mut pending : Int32
-  priv mut filled : Int32
+  ring : FixedArray[Byte]
+  mut wpos : Int32
+  mut pending : Int32
+  mut filled : Int32
   // The preset dictionary's last 32 KiB, empty without one.
-  priv mut dictionary : BytesView
+  mut dictionary : BytesView
   // Stream state.
-  priv mut state : State
-  priv mut last : Bool
-  priv mut failure : @codec.CodecError?
-  priv mut step_consumed : Int32
-  priv mut step_produced : Int32
+  mut state : State
+  mut last : Bool
+  mut failure : @codec.CodecError?
+  mut step_consumed : Int32
+  mut step_produced : Int32
   // The current block's tables: the fixed ones, shared, or this decoder's.
-  priv mut lit : FixedArray[Int32]
-  priv mut dist : FixedArray[Int32]
-  priv own_lit : FixedArray[Int32]
-  priv own_dist : FixedArray[Int32]
+  mut lit : FixedArray[Int32]
+  mut dist : FixedArray[Int32]
+  own_lit : FixedArray[Int32]
+  own_dist : FixedArray[Int32]
   // Building a dynamic block's tables.
-  priv raw : FixedArray[UInt16]
-  priv lit_builder : @huffman.Builder
-  priv dist_builder : @huffman.Builder
-  priv lit_lengths : FixedArray[Int32]
-  priv dist_lengths : FixedArray[Int32]
-  priv cl_lengths : FixedArray[Int32]
-  priv counts : FixedArray[Int32]
-  priv mut nlen : Int32
-  priv mut ndist : Int32
-  priv mut ncode : Int32
-  priv mut index : Int32
-  priv mut prev_len : Int32
+  raw : FixedArray[UInt16]
+  lit_builder : @huffman.Builder
+  dist_builder : @huffman.Builder
+  lit_lengths : FixedArray[Int32]
+  dist_lengths : FixedArray[Int32]
+  cl_lengths : FixedArray[Int32]
+  counts : FixedArray[Int32]
+  mut nlen : Int32
+  mut ndist : Int32
+  mut ncode : Int32
+  mut index : Int32
+  mut prev_len : Int32
   // A stored block.
-  priv mut stored_left : Int32
+  mut stored_left : Int32
 }
 
 ///|

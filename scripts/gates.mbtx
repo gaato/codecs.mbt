@@ -2,7 +2,7 @@
 import {
   "moonbitlang/core/async",
   "moonbitlang/core/async/fs",
-  "moonbitlang/core/async/shell",
+  "moonbitlang/core/async/process",
   "moonbitlang/core/env",
   "moonbitlang/core/json",
 }
@@ -46,7 +46,7 @@ async fn run(
   env~ : Map[String, String] = Map([]),
 ) -> Unit {
   println("+ \{[program, ..args].join(" ")}")
-  let code = @shell.Cmd(program, args, env~).status()
+  let code = @process.run(program, args, extra_env=env).exit_code
   if code != 0 {
     @env.exit(code)
   }
@@ -77,8 +77,8 @@ fn selected(only : String?, part : String) -> Bool {
 /// so copied scripts cannot reintroduce the unstable registry async API.
 async fn check_script_imports() -> Unit {
   let skipped = [
-    "_build", "target", ".mooncakes", ".moonagent", ".repos", ".venv",
-    "__pycache__", "node_modules", ".git", ".jj",
+    "_build", "target", ".mooncakes", ".moonagent", ".repos", ".venv", "__pycache__",
+    "node_modules", ".git", ".jj",
   ]
   let paths : Array[String] = []
   @fs.walk(
@@ -104,7 +104,9 @@ async fn check_script_imports() -> Unit {
     for line in text.split("\n") {
       let trimmed = line.trim()
       if trimmed.length() >= 3 && trimmed.iter().all(c => c == '-') {
-        if in_frontmatter { break }
+        if in_frontmatter {
+          break
+        }
         in_frontmatter = true
       } else if in_frontmatter {
         let code = match line.find("//") {
@@ -120,7 +122,10 @@ async fn check_script_imports() -> Unit {
     if imports.contains(registry + "@") ||
       imports.contains(registry + "\"") ||
       imports.contains(registry + "/") {
-      die(1, "\{path}: use moonbitlang/core/async instead of registry async; the registry API is unstable and being replaced")
+      die(
+        1,
+        "\{path}: use moonbitlang/core/async instead of registry async; the registry API is unstable and being replaced",
+      )
     }
   }
 }
@@ -277,7 +282,18 @@ async fn main {
     // so uncommitted edits would look stale. Set CHECK_MBTI=1 to enforce locally.
     if @env.get_env_var("CI") == Some("true") ||
       @env.get_env_var("CHECK_MBTI") == Some("1") {
-      let code = @shell.Cmd("git", ["diff", "--exit-code", "--", "*.mbti"]).status()
+      // Nightly changed only the generated banner. Compare declarations on
+      // every toolchain and require an exact diff on the pin.
+      let compiler = @process.run("moonc", ["-v"], stdout=Collect, accepted_exit_code=code => {
+        code == 0
+      })
+      let pinned = @fs.read_text("moonbit-version").trim()
+      let diff = ["diff", "--exit-code"]
+      if !compiler.stdout_text().has_prefix("v\{pinned} ") {
+        diff.push("-I^// Generated (using `moon info`|file), DON'T EDIT IT$")
+      }
+      diff.append(["--", "*.mbti"])
+      let code = @process.run("git", diff).exit_code
       if code != 0 {
         die(1, "pkg.generated.mbti is stale: run 'moon info' and commit")
       }

@@ -27,16 +27,16 @@ const WINDOW_SIZE : Int32 = 32768
 /// size with `step` and collect output in slices of any size; it holds the
 /// 32 KiB window and the Huffman tables of the current block, never the whole
 /// input or output.
-pub struct Decoder {
-  priv inflater : @inflate.Inflater
+struct Decoder {
+  inflater : @inflate.Inflater
   // The last 32 KiB of the preset dictionary, all the window can use: a view
   // of the caller's bytes, which are immutable, for `reset`.
-  priv mut dictionary : BytesView?
-  priv until : @codec_bytes.Until
-  priv mut state : State
-  priv mut failure : @codec.CodecError?
-  priv mut step_consumed : Int32
-  priv mut step_produced : Int32
+  mut dictionary : BytesView?
+  until : @codec_bytes.Until
+  mut state : State
+  mut failure : @codec.CodecError?
+  mut step_consumed : Int32
+  mut step_produced : Int32
 }
 
 ///|

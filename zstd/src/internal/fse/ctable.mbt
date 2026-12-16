@@ -19,20 +19,20 @@
 ///|
 /// An encoding table for distributions over up to `1 << max_log` states
 /// and `max_symbols` symbols.
-pub struct CTable {
+struct CTable {
   // The encoder's states (`size + t`), grouped by symbol, each symbol's
   // in increasing order.
-  priv states : FixedArray[Int32]
+  states : FixedArray[Int32]
   // Per symbol: `(nbits << 16) - (p << nbits)` for the larger `nbits`, so
   // that `(v + delta_bits) >> 16` is the number of bits to write from `v`.
-  priv delta_bits : FixedArray[Int32]
+  delta_bits : FixedArray[Int32]
   // Per symbol: where its states start in `states`, less `p`.
-  priv delta_state : FixedArray[Int32]
+  delta_state : FixedArray[Int32]
   // Scratch: the symbol of each decoder state, and where each symbol's
   // next state goes in `states`.
-  priv symbols : FixedArray[Byte]
-  priv next : FixedArray[Int32]
-  priv mut log : Int32
+  symbols : FixedArray[Byte]
+  next : FixedArray[Int32]
+  mut log : Int32
 }
 
 ///|

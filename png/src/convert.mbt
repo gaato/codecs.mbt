@@ -7,18 +7,18 @@
 /// to other layouts. Made from what the image says: its color type, bit
 /// depth, palette and tRNS (`Decoder::converter`, or
 /// `Converter::Converter`).
-pub struct Converter {
-  priv color_type : Int32
-  priv bit_depth : Int32
+struct Converter {
+  color_type : Int32
+  bit_depth : Int32
   // RGBA for each of the 256 indices: the palette's entries with tRNS's
   // alpha, and opaque black for the indices past them.
-  priv table : FixedArray[Byte]
+  table : FixedArray[Byte]
   // tRNS for grayscale and truecolor: the level or color that is
   // transparent.
-  priv key : FixedArray[Int32]
-  priv keyed : Bool
+  key : FixedArray[Int32]
+  keyed : Bool
   // Whether tRNS gave the palette's alpha.
-  priv alpha : Bool
+  alpha : Bool
 }
 
 ///|

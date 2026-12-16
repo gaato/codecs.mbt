@@ -4,56 +4,56 @@
 /// preserves chain slots when byte positions rebase, without moving the
 /// chain table. A row finder has no chain table (see row.mbt).
 #cfg(any(target="native", target="wasm"))
-pub struct Lazy {
-  priv hash : FixedArray[Int32]
-  priv chain : FixedArray[Int32]
-  priv tags : FixedArray[Byte]
-  priv row_log : Int32
-  priv hash_bits : Int32
-  priv hash_shift : Int32
-  priv hash_prime : UInt64
-  priv attempts : Int32
-  priv depth : Int32
-  priv mut window : Int32
+struct Lazy {
+  hash : FixedArray[Int32]
+  chain : FixedArray[Int32]
+  tags : FixedArray[Byte]
+  row_log : Int32
+  hash_bits : Int32
+  hash_shift : Int32
+  hash_prime : UInt64
+  attempts : Int32
+  depth : Int32
+  mut window : Int32
   // The level's window. `window` is more than it while the frame's first
   // blocks may still reach into a dictionary (`preload`).
-  priv base_window : Int32
+  base_window : Int32
   // Where the dictionary ends in the history, while it is in reach; 0 for
   // none.
-  priv mut dict_end : Int32
-  priv history : History
-  priv mut next_update : Int32
-  priv mut bias : Int32
+  mut dict_end : Int32
+  history : History
+  mut next_update : Int32
+  mut bias : Int32
   // Search results live here: returning a tuple allocates a box per search
   // on native. Each search overwrites both, including the no-match case.
-  priv mut match_length : Int32
-  priv mut match_distance : Int32
+  mut match_length : Int32
+  mut match_distance : Int32
 }
 
 ///|
 /// Original checked-target layout, without the native/Wasm multiplier.
 #cfg(not(any(target="native", target="wasm")))
-pub struct Lazy {
-  priv hash : FixedArray[Int32]
-  priv chain : FixedArray[Int32]
-  priv tags : FixedArray[Byte]
-  priv row_log : Int32
-  priv hash_bits : Int32
-  priv min_match : Int32
-  priv attempts : Int32
-  priv depth : Int32
-  priv mut window : Int32
+struct Lazy {
+  hash : FixedArray[Int32]
+  chain : FixedArray[Int32]
+  tags : FixedArray[Byte]
+  row_log : Int32
+  hash_bits : Int32
+  min_match : Int32
+  attempts : Int32
+  depth : Int32
+  mut window : Int32
   // The level's window. `window` is more than it while the frame's first
   // blocks may still reach into a dictionary (`preload`).
-  priv base_window : Int32
+  base_window : Int32
   // Where the dictionary ends in the history, while it is in reach; 0 for
   // none.
-  priv mut dict_end : Int32
-  priv history : History
-  priv mut next_update : Int32
-  priv mut bias : Int32
-  priv mut match_length : Int32
-  priv mut match_distance : Int32
+  mut dict_end : Int32
+  history : History
+  mut next_update : Int32
+  mut bias : Int32
+  mut match_length : Int32
+  mut match_distance : Int32
 }
 
 ///|

@@ -35,31 +35,31 @@ const HEADER_MAX : Int32 = 6
 /// with `step` and collect output in slices of any size; it holds a raw
 /// DEFLATE decoder (a 32 KiB window and its tables) and a few header bytes,
 /// never the whole input or output.
-pub struct Decoder {
+struct Decoder {
   // A view of the preset dictionary's last 32 KiB, and the dictionary's
   // Adler-32.
-  priv dictionary : BytesView?
-  priv dictionary_id : UInt32?
+  dictionary : BytesView?
+  dictionary_id : UInt32?
   // The DEFLATE data's decoder, started for each stream once its header is
   // read.
-  priv inner : @inflate.Inflater
-  priv until : @codec_bytes.Until
+  inner : @inflate.Inflater
+  until : @codec_bytes.Until
   // Header and trailer bytes gathered so far.
-  priv hdr : FixedArray[Byte]
-  priv mut hdr_len : Int32
+  hdr : FixedArray[Byte]
+  mut hdr_len : Int32
   // The current step.
-  priv mut view : BytesView
-  priv mut in_pos : Int32
-  priv mut out : MutArrayView[Byte]
-  priv mut fixed_out : FixedArray[Byte]?
-  priv mut out_pos : Int32
-  priv empty_out : FixedArray[Byte]
+  mut view : BytesView
+  mut in_pos : Int32
+  mut out : MutArrayView[Byte]
+  mut fixed_out : FixedArray[Byte]?
+  mut out_pos : Int32
+  empty_out : FixedArray[Byte]
   // Stream state.
-  priv mut state : State
-  priv mut adler : UInt32
-  priv mut failure : @codec.CodecError?
-  priv mut step_consumed : Int32
-  priv mut step_produced : Int32
+  mut state : State
+  mut adler : UInt32
+  mut failure : @codec.CodecError?
+  mut step_consumed : Int32
+  mut step_produced : Int32
 }
 
 ///|

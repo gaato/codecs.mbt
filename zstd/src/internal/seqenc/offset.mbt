@@ -14,10 +14,10 @@ pub(all) struct OffsetValue(UInt32)
 
 ///|
 /// The frame's recent distances, initialized to 1, 4, 8.
-pub struct Repeats {
-  priv mut first : UInt32
-  priv mut second : UInt32
-  priv mut third : UInt32
+struct Repeats {
+  mut first : UInt32
+  mut second : UInt32
+  mut third : UInt32
 }
 
 ///|

@@ -5,7 +5,7 @@ name: Canary
 
 on:
   schedule:
-    # 06:57 JST, after gaato/moonbit-docker rebuilds the latest and nightly images.
+    # 06:57 JST, after gaato/moonbit-docker rebuilds the toolchain images.
     - cron: "57 21 * * *"
   workflow_dispatch:
 
@@ -16,5 +16,6 @@ jobs:
   canary:
     uses: gaato/.github/.github/workflows/moonbit-canary.yml@main
     with:
+      legacy-ref: a69013eea0aa16735073d6885f69e31cd959a0ff # Last main before the 1.0 migration
       gates: moon run scripts/gates.mbtx
       setup: moon run scripts/setup_ci.mbtx

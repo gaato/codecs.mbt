@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Dfast {
-  // private fields
-}
+type Dfast
 pub fn Dfast::Dfast(hash_log~ : Int32, chain_log~ : Int32, min_match~ : Int32, window_log~ : Int32) -> Self
 pub fn Dfast::find(Self, FixedArray[Byte], Int32, @seqenc.Repeats, @seqenc.Block) -> Unit
 pub fn Dfast::find_buffered(Self, Int32, @seqenc.Repeats, @seqenc.Block) -> Unit
@@ -22,9 +20,7 @@ pub fn Dfast::preload(Self, BytesView) -> Unit
 pub fn Dfast::prepare(Self, Int32) -> Unit
 pub fn Dfast::reset(Self) -> Unit
 
-pub struct Fast {
-  // private fields
-}
+type Fast
 pub fn Fast::Fast(hash_log~ : Int32, min_match~ : Int32, target_length~ : Int32, window_log~ : Int32) -> Self
 pub fn Fast::find(Self, FixedArray[Byte], Int32, @seqenc.Repeats, @seqenc.Block) -> Unit
 pub fn Fast::find_buffered(Self, Int32, @seqenc.Repeats, @seqenc.Block) -> Unit
@@ -34,18 +30,14 @@ pub fn Fast::preload(Self, BytesView) -> Unit
 pub fn Fast::prepare(Self, Int32) -> Unit
 pub fn Fast::reset(Self) -> Unit
 
-pub struct History {
-  // private fields
-}
+type History
 pub fn History::append(Self, BytesView) -> Unit
 pub fn History::block_start(Self) -> Int32
 pub fn History::buffer(Self) -> FixedArray[Byte]
 pub fn History::capacity(Self) -> Int32
 pub fn History::finish_block(Self) -> Unit
 
-pub struct Lazy {
-  // private fields
-}
+type Lazy
 pub fn Lazy::Lazy(hash_log~ : Int32, chain_log~ : Int32, min_match~ : Int32, search_log~ : Int32, depth~ : Int32, window_log~ : Int32, row_finder? : Bool) -> Self
 pub fn Lazy::find(Self, FixedArray[Byte], Int32, @seqenc.Repeats, @seqenc.Block) -> Unit
 pub fn Lazy::find_buffered(Self, Int32, @seqenc.Repeats, @seqenc.Block) -> Unit
@@ -55,9 +47,7 @@ pub fn Lazy::preload(Self, BytesView) -> Unit
 pub fn Lazy::prepare(Self, Int32) -> Unit
 pub fn Lazy::reset(Self) -> Unit
 
-pub struct Tree {
-  // private fields
-}
+type Tree
 pub fn Tree::Tree(hash_log~ : Int32, chain_log~ : Int32, min_match~ : Int32, search_log~ : Int32, target_length~ : Int32, window_log~ : Int32, opt_level~ : Int32, ultra2? : Bool) -> Self
 pub fn Tree::find_buffered(Self, Int32, @seqenc.Repeats, @seqenc.Block) -> Unit
 pub fn Tree::history(Self) -> History

@@ -13,18 +13,18 @@ const HT_HASH_BITS : Int32 = 15
 
 ///|
 /// A hash-table match finder over a buffer of the caller's.
-pub struct HtMatchfinder {
+struct HtMatchfinder {
   // Two entries for each hash: the latest position and the one before.
-  priv table : FixedArray[Int16]
+  table : FixedArray[Int16]
   // The buffer index that stored positions count from.
-  priv mut base : Int32
+  mut base : Int32
   // The hash of `next_pos`.
-  priv mut next_hash : Int32
-  priv mut next_pos : Int32
+  mut next_hash : Int32
+  mut next_pos : Int32
   // How far back the latest match found is.
-  priv mut offset : Int32
+  mut offset : Int32
   // How far back a match may reach: `WINDOW`, or less for a smaller window.
-  priv max_distance : Int32
+  max_distance : Int32
 }
 
 ///|

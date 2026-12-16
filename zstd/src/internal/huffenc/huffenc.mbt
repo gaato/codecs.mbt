@@ -17,25 +17,25 @@ const WEIGHT_LOG : Int32 = 6
 ///|
 /// Builds Huffman codes for literals, writes their tree description, and
 /// encodes literal streams with them. Holds the last code it built.
-pub struct HuffmanEncoder {
-  priv maker : @huffman_code.CodeMaker
+struct HuffmanEncoder {
+  maker : @huffman_code.CodeMaker
   // Per symbol: code length (0 for none), code, weight.
-  priv lengths : FixedArray[Int32]
-  priv codes : FixedArray[Int32]
-  priv weights : FixedArray[Int32]
+  lengths : FixedArray[Int32]
+  codes : FixedArray[Int32]
+  weights : FixedArray[Int32]
   // The symbols up to the last one with a code, and the longest code.
-  priv mut symbols : Int32
-  priv mut max_bits : Int32
+  mut symbols : Int32
+  mut max_bits : Int32
   // The tree description of the code.
-  priv description : FixedArray[Byte]
-  priv mut description_size : Int32
+  description : FixedArray[Byte]
+  mut description_size : Int32
   // Scratch: the weights' counts and distribution, their FSE table, where
   // each weight's entries start, and a bit writer for weights only.
-  priv weight_counts : FixedArray[Int32]
-  priv weight_norm : FixedArray[Int32]
-  priv weight_table : @fse.CTable
-  priv entry_start : FixedArray[Int32]
-  priv packer : @bits.BitPacker
+  weight_counts : FixedArray[Int32]
+  weight_norm : FixedArray[Int32]
+  weight_table : @fse.CTable
+  entry_start : FixedArray[Int32]
+  packer : @bits.BitPacker
 }
 
 ///|

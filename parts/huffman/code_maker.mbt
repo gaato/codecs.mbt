@@ -24,14 +24,14 @@ const MAX_LIMIT : Int32 = 15
 ///|
 /// Builds length-limited Huffman codes, with scratch space that every code
 /// it makes reuses.
-pub struct CodeMaker {
+struct CodeMaker {
   // The symbols, sorted, and then the tree.
-  priv nodes : FixedArray[Int32]
+  nodes : FixedArray[Int32]
   // The sort's counters.
-  priv counters : FixedArray[Int32]
+  counters : FixedArray[Int32]
   // Codewords per length, and the next codeword of each length.
-  priv len_counts : FixedArray[Int32]
-  priv next_codewords : FixedArray[Int32]
+  len_counts : FixedArray[Int32]
+  next_codewords : FixedArray[Int32]
 }
 
 ///|

@@ -11,9 +11,7 @@ pub fn reverse_bits(Int32, Int32) -> Int32
 // Errors
 
 // Types and methods
-pub struct CodeMaker {
-  // private fields
-}
+type CodeMaker
 pub fn CodeMaker::CodeMaker(max_alphabet~ : Int32) -> Self
 pub fn CodeMaker::make(Self, FixedArray[Int32], Int32, Int32, FixedArray[Int32], FixedArray[Int32]) -> Unit
 pub fn CodeMaker::memory_usage(Self) -> Int32

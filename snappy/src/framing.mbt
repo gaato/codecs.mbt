@@ -33,29 +33,29 @@ priv enum State {
 /// A streaming decoder of Snappy's framing format. It holds a chunk's body
 /// (at most 76,494 bytes) and its decoded bytes (at most 64 KiB), never the
 /// whole input or output.
-pub struct Decoder {
-  priv until : @codec_bytes.Until
-  priv verify_checksums : Bool
-  priv hdr : FixedArray[Byte]
-  priv mut hdr_len : Int32
-  priv mut state : State
-  priv mut kind : Int32
-  priv mut length : Int32
-  priv mut body : FixedArray[Byte]
-  priv mut body_len : Int32
-  priv mut out : FixedArray[Byte]
-  priv mut out_len : Int32
-  priv mut out_pos : Int32
+struct Decoder {
+  until : @codec_bytes.Until
+  verify_checksums : Bool
+  hdr : FixedArray[Byte]
+  mut hdr_len : Int32
+  mut state : State
+  mut kind : Int32
+  mut length : Int32
+  mut body : FixedArray[Byte]
+  mut body_len : Int32
+  mut out : FixedArray[Byte]
+  mut out_len : Int32
+  mut out_pos : Int32
   // Whether the stream identifier came, and data after it.
-  priv mut identified : Bool
-  priv mut data_seen : Bool
-  priv mut failure : @codec.CodecError?
+  mut identified : Bool
+  mut data_seen : Bool
+  mut failure : @codec.CodecError?
   // The error of the chunk waiting in `out`, raised once its bytes are out:
   // a CRC-32C that fails (they are provisional, as the contract has it), or
   // a raw stream that breaks off after them.
-  priv mut pending : @codec.CodecError?
-  priv mut consumed : Int32
-  priv mut produced : Int32
+  mut pending : @codec.CodecError?
+  mut consumed : Int32
+  mut produced : Int32
 }
 
 ///|
@@ -382,18 +382,18 @@ fn Decoder::end_chunk(self : Decoder) -> Unit raise @codec.CodecError {
 /// where the snap crate writes nothing), compressed unless that saves less
 /// than an eighth, as snappy's framing writers do. It holds 64 KiB of input
 /// and a chunk's output.
-pub struct Encoder {
-  priv input : FixedArray[Byte]
-  priv mut input_len : Int32
-  priv out : Writer
-  priv mut out_pos : Int32
-  priv scratch : Writer
-  priv table : FixedArray[UInt16]
-  priv mut started : Bool
-  priv mut finished : Bool
-  priv mut done : Bool
-  priv mut consumed : Int32
-  priv mut produced : Int32
+struct Encoder {
+  input : FixedArray[Byte]
+  mut input_len : Int32
+  out : Writer
+  mut out_pos : Int32
+  scratch : Writer
+  table : FixedArray[UInt16]
+  mut started : Bool
+  mut finished : Bool
+  mut done : Bool
+  mut consumed : Int32
+  mut produced : Int32
 }
 
 ///|

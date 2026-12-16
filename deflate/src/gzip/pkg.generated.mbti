@@ -21,9 +21,7 @@ pub fn encoder_memory_bound(level? : Int32, header? : Header) -> Int64
 // Errors
 
 // Types and methods
-pub struct Decoder {
-  // private fields
-}
+type Decoder
 pub fn Decoder::Decoder(until? : @codec_bytes.Until, keep_header? : Bool, max_header_bytes? : Int32) -> Self
 pub fn Decoder::header(Self) -> Header?
 pub fn Decoder::is_finished(Self) -> Bool
@@ -35,9 +33,7 @@ pub fn Decoder::step(Self, BytesView, MutArrayView[Byte], end~ : Bool) -> @codec
 pub fn Decoder::step_into(Self, BytesView, FixedArray[Byte], end~ : Bool) -> @codec_bytes.Status raise @codec.CodecError
 pub impl @codec_bytes.Decode for Decoder
 
-pub struct Encoder {
-  // private fields
-}
+type Encoder
 pub fn Encoder::Encoder(level? : Int32, header? : Header) -> Self
 pub fn Encoder::is_finished(Self) -> Bool
 pub fn Encoder::last_consumed(Self) -> Int32

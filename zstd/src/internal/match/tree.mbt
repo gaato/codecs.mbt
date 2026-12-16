@@ -5,32 +5,32 @@
 ///|
 /// Binary-tree match state for btlazy2 (-1), btopt (0) and btultra (2).
 /// History holds the cutter's input; search never observes a step boundary.
-pub struct Tree {
-  priv hash : FixedArray[Int32]
-  priv nodes : FixedArray[Int32]
-  priv hash3 : FixedArray[Int32]
-  priv hash_log : Int32
-  priv hash3_log : Int32
-  priv min_match : Int32
-  priv attempts : Int32
-  priv target : Int32
-  priv opt_level : Int32
-  priv ultra2 : Bool
-  priv base_window : Int32
-  priv mut window : Int32
-  priv mut dict_end : Int32
-  priv history : History
-  priv mut bias : Int32
-  priv mut next_update : Int32
-  priv mut next3 : Int32
-  priv mut match_length : Int32
-  priv mut match_distance : Int32
-  priv lengths : FixedArray[Int32]
-  priv offsets : FixedArray[Int32]
-  priv mut matches : Int32
-  priv prices : Prices
-  priv path : Optimal
-  priv scratch : @seqenc.Repeats
+struct Tree {
+  hash : FixedArray[Int32]
+  nodes : FixedArray[Int32]
+  hash3 : FixedArray[Int32]
+  hash_log : Int32
+  hash3_log : Int32
+  min_match : Int32
+  attempts : Int32
+  target : Int32
+  opt_level : Int32
+  ultra2 : Bool
+  base_window : Int32
+  mut window : Int32
+  mut dict_end : Int32
+  history : History
+  mut bias : Int32
+  mut next_update : Int32
+  mut next3 : Int32
+  mut match_length : Int32
+  mut match_distance : Int32
+  lengths : FixedArray[Int32]
+  offsets : FixedArray[Int32]
+  mut matches : Int32
+  prices : Prices
+  path : Optimal
+  scratch : @seqenc.Repeats
 }
 
 ///|

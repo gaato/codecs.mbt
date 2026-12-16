@@ -53,84 +53,84 @@ const INITIAL_WINDOW : Int32 = 1024
 /// size with `step` and collect output in slices of any size; it keeps the
 /// sliding window (at most 16 MiB, and no more than the output so far) plus
 /// fixed-size tables, never the whole input or output.
-pub struct Decoder {
-  priv max_window_bits : Int32
-  priv until : @codec_bytes.Until
+struct Decoder {
+  max_window_bits : Int32
+  until : @codec_bytes.Until
   // The LZ77 dictionary distances past the window address, and where the
   // copy from it goes on.
-  priv dictionary : Dictionary?
-  priv mut dict_at : Int32
+  dictionary : Dictionary?
+  mut dict_at : Int32
   // Bit reader. `acc` holds `nbits` unread bits, least significant first;
   // they come from `stash` and then from `view`.
-  priv mut acc : Int32
-  priv mut nbits : Int32
-  priv mut stash : Array[Byte]
-  priv mut stash_pos : Int32
-  priv mut view : BytesView
-  priv mut in_pos : Int32
+  mut acc : Int32
+  mut nbits : Int32
+  mut stash : Array[Byte]
+  mut stash_pos : Int32
+  mut view : BytesView
+  mut in_pos : Int32
   // The bit reader at the start of the current unit.
-  priv mut save_acc : Int32
-  priv mut save_nbits : Int32
-  priv mut save_stash_pos : Int32
-  priv mut save_in_pos : Int32
+  mut save_acc : Int32
+  mut save_nbits : Int32
+  mut save_stash_pos : Int32
+  mut save_in_pos : Int32
   // The caller's output buffer for the current step.
-  priv mut out : MutArrayView[Byte]
-  priv mut fixed_out : FixedArray[Byte]?
-  priv mut out_pos : Int32
-  priv empty_out : FixedArray[Byte]
+  mut out : MutArrayView[Byte]
+  mut fixed_out : FixedArray[Byte]?
+  mut out_pos : Int32
+  empty_out : FixedArray[Byte]
   // The sliding window: a ring of `ring_max = 1 << WBITS` bytes, allocated
   // as output grows. `pending` bytes before `wpos` are not handed out yet;
   // `filled` is how far back a distance may reach, min(output, window).
-  priv mut ring : FixedArray[Byte]
-  priv mut ring_max : Int32
-  priv mut window : Int32
-  priv mut wpos : Int32
-  priv mut pending : Int32
-  priv mut filled : Int32
+  mut ring : FixedArray[Byte]
+  mut ring_max : Int32
+  mut window : Int32
+  mut wpos : Int32
+  mut pending : Int32
+  mut filled : Int32
   // Stream state.
-  priv mut state : State
-  priv mut is_last : Bool
-  priv mut meta_remaining : Int32
-  priv mut failure : @codec.CodecError?
-  priv mut step_consumed : Int32
-  priv mut step_produced : Int32
+  mut state : State
+  mut is_last : Bool
+  mut meta_remaining : Int32
+  mut failure : @codec.CodecError?
+  mut step_consumed : Int32
+  mut step_produced : Int32
   // Compressed meta-block header. `cat` is the category being read
   // (0 literals, 1 insert-and-copy, 2 distances); `index` counts entries.
-  priv mut cat : Int32
-  priv mut index : Int32
-  priv num_types : FixedArray[Int32]
-  priv block_type : FixedArray[Int32]
-  priv prev_block_type : FixedArray[Int32]
-  priv block_len : FixedArray[Int32]
-  priv type_codes : FixedArray[Group]
-  priv count_codes : FixedArray[Group]
-  priv mut npostfix : Int32
-  priv mut ndirect : Int32
-  priv context_modes : FixedArray[Int32]
-  priv mut lit_trees_count : Int32
-  priv mut dist_trees_count : Int32
-  priv lit_context_map : FixedArray[Byte]
-  priv dist_context_map : FixedArray[Byte]
-  priv mut map_size : Int32
-  priv mut map_rle_max : Int32
-  priv map_code : Group
-  priv lit_trees : Group
-  priv cmd_trees : Group
-  priv dist_trees : Group
-  priv code : CodeReader
-  priv builder : @huffman.Builder
+  mut cat : Int32
+  mut index : Int32
+  num_types : FixedArray[Int32]
+  block_type : FixedArray[Int32]
+  prev_block_type : FixedArray[Int32]
+  block_len : FixedArray[Int32]
+  type_codes : FixedArray[Group]
+  count_codes : FixedArray[Group]
+  mut npostfix : Int32
+  mut ndirect : Int32
+  context_modes : FixedArray[Int32]
+  mut lit_trees_count : Int32
+  mut dist_trees_count : Int32
+  lit_context_map : FixedArray[Byte]
+  dist_context_map : FixedArray[Byte]
+  mut map_size : Int32
+  mut map_rle_max : Int32
+  map_code : Group
+  lit_trees : Group
+  cmd_trees : Group
+  dist_trees : Group
+  code : CodeReader
+  builder : @huffman.Builder
   // Commands.
-  priv mut lit_mode : Int32
-  priv mut lit_map_offset : Int32
-  priv mut dist_map_offset : Int32
-  priv mut insert_remaining : Int32
-  priv mut copy_len : Int32
-  priv mut copy_remaining : Int32
-  priv mut copy_dist : Int32
-  priv mut implicit_distance : Bool
-  priv dist_ring : FixedArray[Int32]
-  priv mut dist_ring_index : Int32
-  priv word : FixedArray[Byte]
+  mut lit_mode : Int32
+  mut lit_map_offset : Int32
+  mut dist_map_offset : Int32
+  mut insert_remaining : Int32
+  mut copy_len : Int32
+  mut copy_remaining : Int32
+  mut copy_dist : Int32
+  mut implicit_distance : Bool
+  dist_ring : FixedArray[Int32]
+  mut dist_ring_index : Int32
+  word : FixedArray[Byte]
 }
 
 ///|

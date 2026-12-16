@@ -20,8 +20,8 @@
 /// size with `step` and collect output in slices of any size; it holds the
 /// 32 KiB window, a block of input and its output, and fixed-size match
 /// tables, never the whole input or output.
-pub struct Encoder {
-  priv deflater : @deflater.Deflater
+struct Encoder {
+  deflater : @deflater.Deflater
 }
 
 ///|

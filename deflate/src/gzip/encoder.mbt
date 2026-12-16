@@ -47,19 +47,19 @@ fn default_header(level : Int32) -> Header {
 /// with `step` and collect output in slices of any size; it holds a raw
 /// DEFLATE encoder (the one `@deflate.Encoder` holds) and the member's
 /// header, never the whole input or output. A stream is one member.
-pub struct Encoder {
-  priv inner : @deflater.Deflater
+struct Encoder {
+  inner : @deflater.Deflater
   // The header's bytes, the same for every stream of this encoder.
-  priv header : Bytes
+  header : Bytes
   // The header or the trailer bytes not handed out yet: `framing[sent:]`.
-  priv mut framing : Bytes
-  priv mut sent : Int32
-  priv mut trailing : Bool
-  priv mut crc : UInt32
-  priv mut size : UInt32
-  priv mut done : Bool
-  priv mut step_consumed : Int32
-  priv mut step_produced : Int32
+  mut framing : Bytes
+  mut sent : Int32
+  mut trailing : Bool
+  mut crc : UInt32
+  mut size : UInt32
+  mut done : Bool
+  mut step_consumed : Int32
+  mut step_produced : Int32
 }
 
 ///|
