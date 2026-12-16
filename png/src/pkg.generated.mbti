@@ -90,9 +90,7 @@ pub fn ColorType::equal(Self, Self) -> Bool
 pub fn ColorType::not_equal(Self, Self) -> Bool
 pub fn ColorType::to_repr(Self) -> @debug.Repr
 
-pub struct Converter {
-  // private fields
-}
+type Converter
 pub fn Converter::Converter(ColorType, Int32, palette? : ArrayView[Byte], transparency? : Transparency) -> Self
 pub fn Converter::expanded(Self, ArrayView[Byte], Int32, MutArrayView[Byte]) -> Unit
 pub fn Converter::expanded_channels(Self) -> Int32
@@ -100,9 +98,7 @@ pub fn Converter::expanded_depth(Self) -> Int32
 pub fn Converter::rgba16(Self, ArrayView[Byte], Int32, MutArrayView[Byte]) -> Unit
 pub fn Converter::rgba8(Self, ArrayView[Byte], Int32, MutArrayView[Byte]) -> Unit
 
-pub struct Decoder {
-  // private fields
-}
+type Decoder
 pub fn Decoder::Decoder(max_row_bytes? : Int32, report? : Array[String], max_chunk_bytes? : Int32, animation? : Bool, until? : @codec_image.Until) -> Self
 pub fn Decoder::animated(Self) -> Bool
 pub fn Decoder::background(Self) -> Background?

@@ -49,68 +49,68 @@ const INITIAL_WINDOW : Int32 = 1024
 /// window (no more than a frame's `Window_Size`, and no more than its output
 /// so far), one compressed block and fixed-size tables, never the whole
 /// input or output.
-pub struct Decoder {
-  priv max_window_bits : Int32
-  priv until : @codec_bytes.Until
+struct Decoder {
+  max_window_bits : Int32
+  until : @codec_bytes.Until
   // The input of the current step.
-  priv mut view : BytesView
-  priv mut in_pos : Int32
+  mut view : BytesView
+  mut in_pos : Int32
   // Header bytes gathered so far.
-  priv hdr : FixedArray[Byte]
-  priv mut hdr_len : Int32
+  hdr : FixedArray[Byte]
+  mut hdr_len : Int32
   // The caller's output buffer for the current step.
-  priv mut out : MutArrayView[Byte]
-  priv mut fixed_out : FixedArray[Byte]?
-  priv mut out_pos : Int32
-  priv empty_input : BytesView
-  priv empty_output : MutArrayView[Byte]
+  mut out : MutArrayView[Byte]
+  mut fixed_out : FixedArray[Byte]?
+  mut out_pos : Int32
+  empty_input : BytesView
+  empty_output : MutArrayView[Byte]
   // The window: a ring of up to `ring_max` bytes, allocated as output
   // grows; it wraps only once it is `ring_max` long. `pending` bytes before
   // `wpos` are not handed out yet; `filled` is how far back an offset may
   // reach, min(frame output, window).
-  priv mut ring : FixedArray[Byte]
-  priv mut ring_max : Int32
-  priv mut wpos : Int32
-  priv mut pending : Int32
-  priv mut filled : Int32
+  mut ring : FixedArray[Byte]
+  mut ring_max : Int32
+  mut wpos : Int32
+  mut pending : Int32
+  mut filled : Int32
   // Stream state.
-  priv mut state : State
-  priv mut frames : Int32
-  priv mut failure : @codec.CodecError?
-  priv mut step_consumed : Int32
-  priv mut step_produced : Int32
+  mut state : State
+  mut frames : Int32
+  mut failure : @codec.CodecError?
+  mut step_consumed : Int32
+  mut step_produced : Int32
   // The current frame.
-  priv mut new_frame : Bool
-  priv mut window : Int32
-  priv mut block_max : Int32
-  priv mut has_checksum : Bool
-  priv mut content_size : UInt64?
-  priv mut frame_out : UInt64
-  priv xxh : @xxhash.Xxh64
+  mut new_frame : Bool
+  mut window : Int32
+  mut block_max : Int32
+  mut has_checksum : Bool
+  mut content_size : UInt64?
+  mut frame_out : UInt64
+  xxh : @xxhash.Xxh64
   // The current block.
-  priv mut last_block : Bool
-  priv mut block_size : Int32
-  priv mut remaining : Int64
-  priv mut rle_byte : Byte
-  priv mut block : FixedArray[Byte]
-  priv mut block_len : Int32
-  priv mut block_out : Int32
+  mut last_block : Bool
+  mut block_size : Int32
+  mut remaining : Int64
+  mut rle_byte : Byte
+  mut block : FixedArray[Byte]
+  mut block_len : Int32
+  mut block_out : Int32
   // Compressed blocks: literals, the tables kept from block to block, and
   // the repeat offsets.
-  priv mut literals : FixedArray[Byte]
-  priv mut literals_len : Int32
-  priv huffman : Huffman
-  priv mut huffman_valid : Bool
-  priv ll_store : Fse
-  priv of_store : Fse
-  priv ml_store : Fse
-  priv mut ll_table : Fse?
-  priv mut of_table : Fse?
-  priv mut ml_table : Fse?
-  priv scratch : FseScratch
-  priv rep : @seqenc.Repeats
+  mut literals : FixedArray[Byte]
+  mut literals_len : Int32
+  huffman : Huffman
+  mut huffman_valid : Bool
+  ll_store : Fse
+  of_store : Fse
+  ml_store : Fse
+  mut ll_table : Fse?
+  mut of_table : Fse?
+  mut ml_table : Fse?
+  scratch : FseScratch
+  rep : @seqenc.Repeats
   // The dictionary frames may use, kept by reference.
-  priv dictionary : Dictionary?
+  dictionary : Dictionary?
 }
 
 ///|

@@ -68,67 +68,67 @@ const INITIAL_WINDOW : Int32 = 4096
 /// Feed it input in chunks of any size with `step` and collect output in
 /// slices of any size. It holds a 256 KiB window at most and a few header
 /// bytes, never a whole block, input or output.
-pub struct Decoder {
-  priv until : @codec_bytes.Until
+struct Decoder {
+  until : @codec_bytes.Until
   // The last 64 KiB of the caller's dictionary, kept by reference.
-  priv dictionary : BytesView?
+  dictionary : BytesView?
   // Block format only, for `decompress_block`: one block, the whole input,
   // that may decode to `block_max` bytes.
-  priv raw : Bool
+  raw : Bool
   // The input of the current step.
-  priv mut view : BytesView
-  priv mut in_pos : Int32
+  mut view : BytesView
+  mut in_pos : Int32
   // Header bytes gathered so far.
-  priv hdr : FixedArray[Byte]
-  priv mut hdr_len : Int32
+  hdr : FixedArray[Byte]
+  mut hdr_len : Int32
   // The caller's output buffer for the current step.
-  priv mut out : MutArrayView[Byte]
-  priv mut out_pos : Int32
-  priv empty_out : FixedArray[Byte]
+  mut out : MutArrayView[Byte]
+  mut out_pos : Int32
+  empty_out : FixedArray[Byte]
   // The window: `pending` bytes before `wpos` are not handed out yet,
   // `hist` before it may be copied from (the current block's or frame's
   // output, and the dictionary), and `unhashed` before it are not yet in the
   // content checksum.
-  priv mut win : FixedArray[Byte]
-  priv mut wpos : Int32
-  priv mut pending : Int32
-  priv mut hist : Int32
-  priv mut unhashed : Int32
+  mut win : FixedArray[Byte]
+  mut wpos : Int32
+  mut pending : Int32
+  mut hist : Int32
+  mut unhashed : Int32
   // Stream state.
-  priv mut state : State
+  mut state : State
   // Whether a member (a frame, skippable or not) has ended.
-  priv mut seen : Bool
-  priv mut failure : @codec.CodecError?
-  priv mut step_consumed : Int32
-  priv mut step_produced : Int32
-  priv mut info : FrameInfo?
+  mut seen : Bool
+  mut failure : @codec.CodecError?
+  mut step_consumed : Int32
+  mut step_produced : Int32
+  mut info : FrameInfo?
   // The current frame.
-  priv mut legacy : Bool
-  priv mut linked : Bool
-  priv mut has_block_checksum : Bool
-  priv mut has_content_checksum : Bool
-  priv mut content_size : UInt64?
-  priv mut block_max : Int32
+  mut legacy : Bool
+  mut linked : Bool
+  mut has_block_checksum : Bool
+  mut has_content_checksum : Bool
+  mut content_size : UInt64?
+  mut block_max : Int32
   // Output of completed blocks in frames with a declared content size.
-  priv mut frame_out : UInt64
-  priv xxh : Xxh32
+  mut frame_out : UInt64
+  xxh : Xxh32
   // The current block: what is left of its stored bytes, what it has
   // decoded, and the checksum of its stored bytes, which takes the step's
   // input from `bhash_from`.
-  priv mut stored : Bool
-  priv mut block_left : Int32
-  priv mut block_out : Int32
-  priv bxxh : Xxh32
-  priv mut bhash_from : Int32
+  mut stored : Bool
+  mut block_left : Int32
+  mut block_out : Int32
+  bxxh : Xxh32
+  mut bhash_from : Int32
   // The current sequence.
-  priv mut seq : Seq
-  priv mut lit_left : Int32
-  priv mut match_left : Int32
-  priv mut match_nib : Int32
-  priv mut offset : Int32
-  priv mut offset_len : Int32
+  mut seq : Seq
+  mut lit_left : Int32
+  mut match_left : Int32
+  mut match_nib : Int32
+  mut offset : Int32
+  mut offset_len : Int32
   // A skippable frame's bytes left.
-  priv mut skip_left : Int64
+  mut skip_left : Int64
 }
 
 ///|

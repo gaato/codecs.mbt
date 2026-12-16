@@ -117,95 +117,95 @@ pub extend ColorType with @debug.Debug::{to_repr}
 /// and collect whole rows in slices of at least `room_needed` bytes; it holds
 /// two rows and a zlib decoder (a 32 KiB window and its tables), never the
 /// whole image.
-pub struct Decoder {
-  priv max_row_bytes : Int32
-  priv until : @codec_image.Until
+struct Decoder {
+  max_row_bytes : Int32
+  until : @codec_image.Until
   // The IDAT chunks' zlib stream.
-  priv inflater : @zlib.Decoder
+  inflater : @zlib.Decoder
   // The signature, a chunk's head or its CRC, gathered so far.
-  priv held : FixedArray[Byte]
-  priv mut held_len : Int32
+  held : FixedArray[Byte]
+  mut held_len : Int32
   // IHDR's bytes and what they say.
-  priv ihdr : FixedArray[Byte]
-  priv mut ihdr_len : Int32
-  priv mut width : Int32
-  priv mut height : Int32
-  priv mut bit_depth : Int32
-  priv mut color_type : Int32
-  priv mut interlaced : Bool
+  ihdr : FixedArray[Byte]
+  mut ihdr_len : Int32
+  mut width : Int32
+  mut height : Int32
+  mut bit_depth : Int32
+  mut color_type : Int32
+  mut interlaced : Bool
   // Bits a pixel, and bytes a whole pixel (at least 1).
-  priv mut bits : Int32
-  priv mut unit : Int32
+  mut bits : Int32
+  mut unit : Int32
   // PLTE's bytes, and the entries the image may use.
-  priv plte : FixedArray[Byte]
-  priv mut plte_len : Int32
-  priv mut entries : Int32
+  plte : FixedArray[Byte]
+  mut plte_len : Int32
+  mut entries : Int32
   // The chunks so far, as table 7 sees them, and the current one.
-  priv mut state : State
-  priv mut position : @rules.Position
-  priv mut seen : UInt32
-  priv mut chunk : UInt32
-  priv mut index : Int32
-  priv mut left : Int32
-  priv mut crc : UInt32
-  priv mut ignoring : Bool
-  priv mut ignored : Int32
+  mut state : State
+  mut position : @rules.Position
+  mut seen : UInt32
+  mut chunk : UInt32
+  mut index : Int32
+  mut left : Int32
+  mut crc : UInt32
+  mut ignoring : Bool
+  mut ignored : Int32
   // The rows: the previous one, and the current one with its filter type
   // byte first; once whole and unfiltered it is `prev`, waiting (`ready`).
-  priv mut prev : FixedArray[Byte]
-  priv mut cur : FixedArray[Byte]
-  priv mut cur_len : Int32
-  priv mut ready : Bool
-  priv mut framed : Bool
-  priv mut in_frame : Bool
-  priv mut pass : Int32
-  priv mut pass_rows : Int32
-  priv mut pass_bytes : Int32
-  priv mut row : Int32
-  priv mut rows_done : Bool
-  priv mut inflated : Bool
+  mut prev : FixedArray[Byte]
+  mut cur : FixedArray[Byte]
+  mut cur_len : Int32
+  mut ready : Bool
+  mut framed : Bool
+  mut in_frame : Bool
+  mut pass : Int32
+  mut pass_rows : Int32
+  mut pass_bytes : Int32
+  mut row : Int32
+  mut rows_done : Bool
+  mut inflated : Bool
   // The zlib stream's error, raised once the rows before it are out.
-  priv mut inflate_error : (@codec.ErrorKind, String)?
+  mut inflate_error : (@codec.ErrorKind, String)?
   // The current step.
-  priv mut pos : Int32
-  priv mut produced : Int32
-  priv mut consumed : Int32
-  priv mut rows_pass : Int32
-  priv mut rows_first : Int32
-  priv mut rows_count : Int32
-  priv mut rows_bytes : Int32
-  priv mut failure : @codec.CodecError?
+  mut pos : Int32
+  mut produced : Int32
+  mut consumed : Int32
+  mut rows_pass : Int32
+  mut rows_first : Int32
+  mut rows_count : Int32
+  mut rows_bytes : Int32
+  mut failure : @codec.CodecError?
   // The fixed-length ancillary chunks read so far, the current one's bytes,
   // and whether it is read into fields.
-  priv fields : Fields
-  priv scratch : FixedArray[Byte]
-  priv mut scratch_len : Int32
-  priv mut field : Bool
+  fields : Fields
+  scratch : FixedArray[Byte]
+  mut scratch_len : Int32
+  mut field : Bool
   // The ancillary chunk types to report, and the current block.
-  priv reported : FixedArray[UInt32]
-  priv max_chunk_bytes : Int32
-  priv block : Block
-  priv mut reporting : Bool
-  priv mut metadata_chunk : UInt32
+  reported : FixedArray[UInt32]
+  max_chunk_bytes : Int32
+  block : Block
+  mut reporting : Bool
+  mut metadata_chunk : UInt32
   // APNG: whether to read it, whether the image is one, what acTL says, the
   // fcTL chunks read and the sequence number the next must have, the fcTL
   // whose frame has not begun, and the current frame.
-  priv animation : Bool
-  priv mut animated : Bool
-  priv mut frames : UInt32
-  priv mut plays : UInt32
-  priv mut controls : UInt32
-  priv mut sequence : UInt32
-  priv mut pending : Bool
-  priv next : Control
-  priv control : Control
-  priv mut fdat_frame : Bool
-  priv mut in_animation : Bool
+  animation : Bool
+  mut animated : Bool
+  mut frames : UInt32
+  mut plays : UInt32
+  mut controls : UInt32
+  mut sequence : UInt32
+  mut pending : Bool
+  next : Control
+  control : Control
+  mut fdat_frame : Bool
+  mut in_animation : Bool
   // An fcTL that came before acTL, kept for IDAT.
-  priv early_control : FixedArray[Byte]
-  priv mut early : Bool
+  early_control : FixedArray[Byte]
+  mut early : Bool
   // The caller's array, during a `step_into`.
-  priv mut fixed_out : FixedArray[Byte]?
+  mut fixed_out : FixedArray[Byte]?
 }
 
 ///|

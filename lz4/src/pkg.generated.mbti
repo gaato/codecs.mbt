@@ -41,9 +41,7 @@ pub fn BlockSize::equal(Self, Self) -> Bool
 pub fn BlockSize::not_equal(Self, Self) -> Bool
 pub fn BlockSize::to_repr(Self) -> @debug.Repr
 
-pub struct Decoder {
-  // private fields
-}
+type Decoder
 pub fn Decoder::Decoder(until? : @codec_bytes.Until, dictionary? : BytesView) -> Self
 pub fn Decoder::frame_info(Self) -> FrameInfo?
 pub fn Decoder::is_finished(Self) -> Bool
@@ -54,9 +52,7 @@ pub fn Decoder::reset(Self) -> Unit
 pub fn Decoder::step(Self, BytesView, MutArrayView[Byte], end~ : Bool) -> @codec_bytes.Status raise @codec.CodecError
 pub impl @codec_bytes.Decode for Decoder
 
-pub struct Encoder {
-  // private fields
-}
+type Encoder
 pub fn Encoder::Encoder(acceleration? : Int32, block_size? : BlockSize, linked? : Bool, checksum? : Bool, block_checksum? : Bool, content_size? : Int64, dictionary? : BytesView, dictionary_id? : UInt32) -> Self
 pub fn Encoder::is_finished(Self) -> Bool
 pub fn Encoder::last_consumed(Self) -> Int32

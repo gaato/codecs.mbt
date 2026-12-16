@@ -29,9 +29,7 @@ pub fn skippable_frame(Int32, BytesView) -> Bytes
 // Errors
 
 // Types and methods
-pub struct Decoder {
-  // private fields
-}
+type Decoder
 pub fn Decoder::Decoder(max_window_bits? : Int32, until? : @codec_bytes.Until, dictionary? : Dictionary) -> Self
 pub fn Decoder::is_finished(Self) -> Bool
 pub fn Decoder::last_consumed(Self) -> Int32
@@ -42,18 +40,14 @@ pub fn Decoder::step(Self, BytesView, MutArrayView[Byte], end~ : Bool) -> @codec
 pub fn Decoder::step_into(Self, BytesView, FixedArray[Byte], end~ : Bool) -> @codec_bytes.Status raise @codec.CodecError
 pub impl @codec_bytes.Decode for Decoder
 
-pub struct Dictionary {
-  // private fields
-}
+type Dictionary
 pub fn Dictionary::content(Self) -> BytesView
 pub fn Dictionary::id(Self) -> UInt32
 pub fn Dictionary::is_formatted(Self) -> Bool
 pub fn Dictionary::parse(BytesView) -> Self raise @codec.CodecError
 pub fn Dictionary::raw(BytesView) -> Self
 
-pub struct Encoder {
-  // private fields
-}
+type Encoder
 pub fn Encoder::Encoder(level? : Int32, checksum? : Bool, content_size? : Int64, dictionary? : Dictionary) -> Self
 pub fn Encoder::is_finished(Self) -> Bool
 pub fn Encoder::last_consumed(Self) -> Int32

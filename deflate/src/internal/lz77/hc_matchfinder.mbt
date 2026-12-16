@@ -19,22 +19,22 @@ const HASH4_BITS : Int32 = 16
 
 ///|
 /// A hash-chain match finder over a buffer of the caller's.
-pub struct HcMatchfinder {
+struct HcMatchfinder {
   // The latest position of each 3-byte hash and of each 4-byte hash, and for
   // each position of the window the one before it with its 4-byte hash.
-  priv hash3 : FixedArray[Int16]
-  priv hash4 : FixedArray[Int16]
-  priv next : FixedArray[Int16]
+  hash3 : FixedArray[Int16]
+  hash4 : FixedArray[Int16]
+  next : FixedArray[Int16]
   // The buffer index that stored positions count from.
-  priv mut base : Int32
+  mut base : Int32
   // The hashes of `next_pos`.
-  priv mut next_hash3 : Int32
-  priv mut next_hash4 : Int32
-  priv mut next_pos : Int32
+  mut next_hash3 : Int32
+  mut next_hash4 : Int32
+  mut next_pos : Int32
   // How far back the latest match found is.
-  priv mut offset : Int32
+  mut offset : Int32
   // How far back a match may reach: `WINDOW`, or less for a smaller window.
-  priv max_distance : Int32
+  max_distance : Int32
 }
 
 ///|

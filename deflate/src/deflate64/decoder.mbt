@@ -23,13 +23,13 @@ priv enum State {
 /// size with `step` and collect output in slices of any size; it holds the
 /// 64 KiB window and the Huffman tables of the current block, never the whole
 /// input or output.
-pub struct Decoder {
-  priv inflater : @inflate.Inflater
-  priv until : @codec_bytes.Until
-  priv mut state : State
-  priv mut failure : @codec.CodecError?
-  priv mut step_consumed : Int32
-  priv mut step_produced : Int32
+struct Decoder {
+  inflater : @inflate.Inflater
+  until : @codec_bytes.Until
+  mut state : State
+  mut failure : @codec.CodecError?
+  mut step_consumed : Int32
+  mut step_produced : Int32
 }
 
 ///|

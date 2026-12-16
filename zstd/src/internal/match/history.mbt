@@ -1,13 +1,13 @@
 ///|
 /// One byte buffer for retained history and the unfinished cutter block.
 /// Tables use buffer-relative positions; only a full buffer rebases them.
-pub struct History {
-  priv mut data : FixedArray[Byte]
-  priv mut start : Int32
-  priv mut end : Int32
-  priv mut window : Int32
-  priv first : FixedArray[Int32]
-  priv second : FixedArray[Int32]
+struct History {
+  mut data : FixedArray[Byte]
+  mut start : Int32
+  mut end : Int32
+  mut window : Int32
+  first : FixedArray[Int32]
+  second : FixedArray[Int32]
 }
 
 ///|

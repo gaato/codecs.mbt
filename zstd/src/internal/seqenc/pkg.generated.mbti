@@ -66,9 +66,7 @@ pub fn Distance::not_equal(Self, Self) -> Bool
 
 pub(all) struct OffsetValue(UInt32)
 
-pub struct Repeats {
-  // private fields
-}
+type Repeats
 pub fn Repeats::Repeats() -> Self
 pub fn Repeats::copy_from(Self, Self) -> Unit
 pub fn Repeats::encode(Self, Distance, Int32) -> OffsetValue

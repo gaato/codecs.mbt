@@ -6,9 +6,7 @@ package "gaato/zstd/internal/xxhash"
 // Errors
 
 // Types and methods
-pub struct Xxh64 {
-  // private fields
-}
+type Xxh64
 pub fn Xxh64::Xxh64() -> Self
 pub fn Xxh64::digest(Self) -> UInt64
 pub fn Xxh64::reset(Self) -> Unit

@@ -28,24 +28,24 @@ type Acc = UInt32
 
 ///|
 /// A bit writer and the bytes it holds for the caller.
-pub struct BitPacker {
-  priv mut buf : FixedArray[Byte]
+struct BitPacker {
+  mut buf : FixedArray[Byte]
   // Complete bytes in `buf`; those from `drained` wait to be handed out.
-  priv mut len : Int32
-  priv mut drained : Int32
+  mut len : Int32
+  mut drained : Int32
   // `nbits` bits not yet in `buf`: below 8 after `flush`, and between
   // writes below 32, except on JS, where they are below 8.
-  priv mut acc : Acc
-  priv mut nbits : Int32
+  mut acc : Acc
+  mut nbits : Int32
 }
 
 ///|
 /// A place in the output to go back to: what `BitPacker::mark` saw.
-pub struct Mark {
-  priv len : Int32
-  priv nbits : Int32
+struct Mark {
+  len : Int32
+  nbits : Int32
   // The bits not yet in `buf`, as many as `nbits` says.
-  priv partial : Acc
+  partial : Acc
 }
 
 ///|

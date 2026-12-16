@@ -21,34 +21,34 @@ const HASH_CONTENT_PER_BLOCK : Bool = false
 /// A streaming LZ4 frame encoder. It holds a block of input (64 KiB by
 /// default), the 64 KiB before it for linked blocks or a dictionary, the
 /// hash table and a block's output.
-pub struct Encoder {
-  priv acceleration : Int32
-  priv block_size : BlockSize
-  priv linked : Bool
-  priv checksum : Bool
-  priv block_checksum : Bool
-  priv content_size : Int64?
+struct Encoder {
+  acceleration : Int32
+  block_size : BlockSize
+  linked : Bool
+  checksum : Bool
+  block_checksum : Bool
+  content_size : Int64?
   // The last 64 KiB of the dictionary, and its id for the header.
-  priv dictionary : BytesView?
-  priv dictionary_id : UInt32?
+  dictionary : BytesView?
+  dictionary_id : UInt32?
   // History, then the block being gathered at `pre`: `fill` bytes of it.
-  priv buf : FixedArray[Byte]
-  priv mut pre : Int32
-  priv mut fill : Int32
-  priv table : FixedArray[Int32]
+  buf : FixedArray[Byte]
+  mut pre : Int32
+  mut fill : Int32
+  table : FixedArray[Int32]
   // The dictionary's table, which every independent block starts from.
-  priv dict_table : FixedArray[Int32]
+  dict_table : FixedArray[Int32]
   // Output waiting: `out.pos` bytes, of which `out_pos` are handed out.
-  priv out : Writer
-  priv mut out_pos : Int32
-  priv xxh : Xxh32
-  priv mut taken : Int64
-  priv mut started : Bool
-  priv mut finished : Bool
-  priv mut done : Bool
-  priv mut failure : @codec.CodecError?
-  priv mut consumed : Int32
-  priv mut produced : Int32
+  out : Writer
+  mut out_pos : Int32
+  xxh : Xxh32
+  mut taken : Int64
+  mut started : Bool
+  mut finished : Bool
+  mut done : Bool
+  mut failure : @codec.CodecError?
+  mut consumed : Int32
+  mut produced : Int32
 }
 
 ///|

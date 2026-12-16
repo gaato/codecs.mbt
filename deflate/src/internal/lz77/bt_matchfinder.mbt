@@ -29,16 +29,16 @@ const BT_NO_POSITION : Int32 = -1
 /// A binary-tree match finder over the caller's buffer. Positions are absolute
 /// Int32 buffer indices, inserted in order, once each, by `get_matches` or
 /// `skip_byte`. No buffer movement or position rebasing is implicit.
-pub struct BtMatchfinder {
-  priv hash3 : FixedArray[Int32]
-  priv hash4 : FixedArray[Int32]
-  priv children : FixedArray[Int32]
-  priv max_distance : Int32
-  priv tree_mask : Int32
-  priv hash3_bits : Int32
-  priv hash4_bits : Int32
-  priv mut next_hash3 : Int32
-  priv mut next_hash4 : Int32
+struct BtMatchfinder {
+  hash3 : FixedArray[Int32]
+  hash4 : FixedArray[Int32]
+  children : FixedArray[Int32]
+  max_distance : Int32
+  tree_mask : Int32
+  hash3_bits : Int32
+  hash4_bits : Int32
+  mut next_hash3 : Int32
+  mut next_hash4 : Int32
 }
 
 ///|

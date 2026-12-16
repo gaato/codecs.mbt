@@ -44,10 +44,10 @@ fn encoder_view(content : BytesView) -> BytesView {
 ///|
 /// A dictionary for `Decoder` and `Encoder`: its content, held by reference
 /// (the bytes it is a view of stay alive as long as it does), and its id.
-pub struct Dictionary {
-  priv content : BytesView
-  priv id : UInt32
-  priv entropy : Entropy?
+struct Dictionary {
+  content : BytesView
+  id : UInt32
+  entropy : Entropy?
 }
 
 ///|

@@ -19,9 +19,7 @@ pub fn write_description(@bits.BitPacker, FixedArray[Int32], Int32, Int32) -> Un
 // Errors
 
 // Types and methods
-pub struct CTable {
-  // private fields
-}
+type CTable
 pub fn CTable::CTable(max_log~ : Int32, max_symbols~ : Int32) -> Self
 pub fn CTable::build(Self, FixedArray[Int32], Int32, Int32) -> Unit
 pub fn CTable::encode(Self, @bits.BitPacker, Int32, Int32) -> Int32

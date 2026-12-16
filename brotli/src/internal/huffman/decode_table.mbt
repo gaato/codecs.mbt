@@ -22,13 +22,13 @@ const MAX_CODE_LENGTH : Int32 = 15
 /// Scratch space for building tables with a `1 << root_bits`-entry root
 /// over up to `max_alphabet` symbols. Reused from table to table: building
 /// allocates nothing.
-pub struct Builder {
-  priv root_bits : Int32
-  priv counts : FixedArray[Int32]
-  priv next : FixedArray[Int32]
-  priv sorted : FixedArray[Int32]
+struct Builder {
+  root_bits : Int32
+  counts : FixedArray[Int32]
+  next : FixedArray[Int32]
+  sorted : FixedArray[Int32]
   // The second-level index bits under each root entry, at most 15 - 1.
-  priv sub_bits : FixedArray[Byte]
+  sub_bits : FixedArray[Byte]
 }
 
 ///|

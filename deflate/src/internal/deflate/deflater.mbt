@@ -120,83 +120,83 @@ priv enum Parsed {
 /// A streaming raw DEFLATE encoder (RFC 1951) that ends right after the final
 /// block. It holds the window, a block and its output, and the matchfinder's
 /// tables, never the whole input or output.
-pub struct Deflater {
+struct Deflater {
   // Options.
-  priv strategy : Strategy
-  priv max_search_depth : Int32
-  priv nice_match_length : Int32
+  strategy : Strategy
+  max_search_depth : Int32
+  nice_match_length : Int32
   // A stream of at most this many bytes, with no dictionary or flush, is
   // stored as it is, as libdeflate does.
-  priv max_passthrough : Int32
-  priv soft_max : Int32
-  priv seq_cap : Int32
-  priv dictionary : BytesView
+  max_passthrough : Int32
+  soft_max : Int32
+  seq_cap : Int32
+  dictionary : BytesView
   // Input: bytes before `avail`; the parser is at `in_next`, in the block
   // that begins at `block_begin`; `end` is where the segment ends (-1 until
   // a flush or the end of the stream says), `ending` how.
-  priv buf : FixedArray[Byte]
-  priv mut avail : Int32
-  priv mut in_next : Int32
-  priv mut block_begin : Int32
-  priv mut end : Int32
-  priv mut finishing : Bool
+  buf : FixedArray[Byte]
+  mut avail : Int32
+  mut in_next : Int32
+  mut block_begin : Int32
+  mut end : Int32
+  mut finishing : Bool
   // Matchfinders: the one of the level, reset for each stream at its first
   // block.
-  priv hc : @lz77.HcMatchfinder?
-  priv ht : @lz77.HtMatchfinder?
-  priv near : NearState?
-  priv mut mf_ready : Bool
+  hc : @lz77.HcMatchfinder?
+  ht : @lz77.HtMatchfinder?
+  near : NearState?
+  mut mf_ready : Bool
   // The parser in the current block.
-  priv mut in_block : Bool
-  priv mut block_ready : Bool
-  priv mut block_stored : Bool
-  priv mut min_len : Int32
-  priv mut next_recalc : Int32
-  priv mut max_len : Int32
-  priv mut nice_len : Int32
+  mut in_block : Bool
+  mut block_ready : Bool
+  mut block_stored : Bool
+  mut min_len : Int32
+  mut next_recalc : Int32
+  mut max_len : Int32
+  mut nice_len : Int32
   // Block splitting: observations of the block so far, and of the latest
   // ones not merged in yet.
-  priv observations : FixedArray[UInt32]
-  priv new_observations : FixedArray[UInt32]
-  priv mut num_observations : UInt32
-  priv mut num_new_observations : UInt32
+  observations : FixedArray[UInt32]
+  new_observations : FixedArray[UInt32]
+  mut num_observations : UInt32
+  mut num_new_observations : UInt32
   // Symbol counts and the sequences: for each, a literal run in bits 0 to
   // 16, the match length after it in bits 17 to 25 (0 in the last), the
   // offset slot in bits 26 to 30, and the offset in `seq_offset`.
-  priv litlen_freqs : FixedArray[Int32]
-  priv offset_freqs : FixedArray[Int32]
-  priv seq_litlen : FixedArray[Int32]
-  priv seq_offset : FixedArray[UInt16]
-  priv mut nseq : Int32
-  priv used_literals : FixedArray[Bool]
+  litlen_freqs : FixedArray[Int32]
+  offset_freqs : FixedArray[Int32]
+  seq_litlen : FixedArray[Int32]
+  seq_offset : FixedArray[UInt16]
+  mut nseq : Int32
+  used_literals : FixedArray[Bool]
   // The block's codes and what building them takes (block.mbt).
-  priv maker : @huffman.CodeMaker?
-  priv litlen_lens : FixedArray[Int32]
-  priv litlen_codes : FixedArray[Int32]
-  priv offset_lens : FixedArray[Int32]
-  priv offset_codes : FixedArray[Int32]
-  priv all_lens : FixedArray[Int32]
-  priv precode_freqs : FixedArray[Int32]
-  priv precode_lens : FixedArray[Int32]
-  priv precode_codes : FixedArray[Int32]
-  priv precode_items : FixedArray[Int32]
-  priv len_full_codes : FixedArray[Int32]
-  priv len_full_lens : FixedArray[Int32]
+  maker : @huffman.CodeMaker?
+  litlen_lens : FixedArray[Int32]
+  litlen_codes : FixedArray[Int32]
+  offset_lens : FixedArray[Int32]
+  offset_codes : FixedArray[Int32]
+  all_lens : FixedArray[Int32]
+  precode_freqs : FixedArray[Int32]
+  precode_lens : FixedArray[Int32]
+  precode_codes : FixedArray[Int32]
+  precode_items : FixedArray[Int32]
+  len_full_codes : FixedArray[Int32]
+  len_full_lens : FixedArray[Int32]
   // Output: complete bytes in `out[out_drained:out_pos]` wait for the
   // caller, and `bitcount` bits (fewer than 8 between blocks) in `bits`.
-  priv out : FixedArray[Byte]
-  priv mut out_pos : Int32
-  priv mut out_drained : Int32
-  priv mut bits : UInt32
-  priv mut bitcount : Int32
+  out : FixedArray[Byte]
+  mut out_pos : Int32
+  mut out_drained : Int32
+  mut bits : UInt32
+  mut bitcount : Int32
   // The stream: whether input came since the last flush (or none was
   // made), whether anything was written, whether the final block is.
-  priv mut need_flush : Bool
-  priv mut started : Bool
-  priv mut final_written : Bool
-  priv mut finished : Bool
-  priv mut step_consumed : Int32
-  priv mut step_produced : Int32
+  mut need_flush : Bool
+  mut started : Bool
+  mut final_written : Bool
+  mut finished : Bool
+  mut step_consumed : Int32
+  mut step_produced : Int32
 }
 
 ///|

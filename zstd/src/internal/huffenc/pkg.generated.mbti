@@ -11,9 +11,7 @@ pub const MAX_BITS : Int32 = 11
 // Errors
 
 // Types and methods
-pub struct HuffmanEncoder {
-  // private fields
-}
+type HuffmanEncoder
 pub fn HuffmanEncoder::HuffmanEncoder() -> Self
 pub fn HuffmanEncoder::accepts(Self, FixedArray[Int32]) -> Bool
 pub fn HuffmanEncoder::build(Self, FixedArray[Int32]) -> Bool

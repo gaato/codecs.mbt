@@ -5,10 +5,10 @@
 ///|
 /// A dictionary of raw bytes for `Decoder` and `Encoder`, held by reference
 /// (the bytes it is a view of stay alive as long as it does).
-pub struct Dictionary {
-  priv content : BytesView
+struct Dictionary {
+  content : BytesView
   // What encoders search it with, built by the first that needs it.
-  priv mut index : DictionaryIndex?
+  mut index : DictionaryIndex?
 }
 
 ///|

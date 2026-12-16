@@ -26,43 +26,43 @@ priv enum State {
 
 ///|
 /// A streaming LZW decoder for one of the formats of `Format`.
-pub struct Decoder {
-  priv format : Format
-  priv until : @codec_bytes.Until
-  priv allow_missing_end : Bool
+struct Decoder {
+  format : Format
+  until : @codec_bytes.Until
+  allow_missing_end : Bool
   // The format the stream has: `format`, or for .Z the header's.
-  priv mut active : Format
+  mut active : Format
   // Whether the stream's first code has been read: .Z's must be a literal,
   // where GIF, TIFF and PDF begin with a clear.
-  priv mut begun : Bool
-  priv hdr : FixedArray[Byte]
-  priv mut hdr_len : Int32
+  mut begun : Bool
+  hdr : FixedArray[Byte]
+  mut hdr_len : Int32
   // Bits taken from the input and not yet read as codes.
-  priv mut acc : UInt32
-  priv mut nbits : Int32
+  mut acc : UInt32
+  mut nbits : Int32
   // .Z pads a run of codes to a multiple of eight codes at each change of
   // width and each clear: bits still to skip, and codes since the run began.
-  priv mut skip : Int32
-  priv mut run : Int32
+  mut skip : Int32
+  mut run : Int32
   // The table: for code c, the code it extends, its last and first bytes
   // and its length.
-  priv mut prefix : FixedArray[UInt16]
-  priv mut suffix : FixedArray[Byte]
-  priv mut first : FixedArray[Byte]
-  priv mut length : FixedArray[UInt16]
+  mut prefix : FixedArray[UInt16]
+  mut suffix : FixedArray[Byte]
+  mut first : FixedArray[Byte]
+  mut length : FixedArray[UInt16]
   // Codes defined so far, the current width, and the previous code (-1
   // right after a clear, before the first code).
-  priv mut next : Int32
-  priv mut bits : Int32
-  priv mut prev : Int32
+  mut next : Int32
+  mut bits : Int32
+  mut prev : Int32
   // A string not handed out yet: `string[spos:slen]`.
-  priv mut string : FixedArray[Byte]
-  priv mut spos : Int32
-  priv mut slen : Int32
-  priv mut state : State
-  priv mut failure : @codec.CodecError?
-  priv mut consumed : Int32
-  priv mut produced : Int32
+  mut string : FixedArray[Byte]
+  mut spos : Int32
+  mut slen : Int32
+  mut state : State
+  mut failure : @codec.CodecError?
+  mut consumed : Int32
+  mut produced : Int32
 }
 
 ///|

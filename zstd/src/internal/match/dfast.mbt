@@ -2,40 +2,40 @@
 /// Double-fast matching: an eight-byte hash and a minMatch hash, with
 /// rebased positions in a bounded sliding window, as in the fast finder.
 #cfg(any(target="native", target="wasm"))
-pub struct Dfast {
-  priv long : FixedArray[Int32]
-  priv short : FixedArray[Int32]
-  priv hash_log : Int32
-  priv chain_log : Int32
-  priv hash_shift : Int32
-  priv hash_prime : UInt64
-  priv mut window : Int32
+struct Dfast {
+  long : FixedArray[Int32]
+  short : FixedArray[Int32]
+  hash_log : Int32
+  chain_log : Int32
+  hash_shift : Int32
+  hash_prime : UInt64
+  mut window : Int32
   // The level's window. `window` is more than it while the frame's first
   // blocks may still reach into a dictionary (`preload`).
-  priv base_window : Int32
+  base_window : Int32
   // Where the dictionary ends in the history, while it is in reach; 0 for
   // none.
-  priv mut dict_end : Int32
-  priv history : History
+  mut dict_end : Int32
+  history : History
 }
 
 ///|
 /// Original checked-target layout, without the native/Wasm multiplier.
 #cfg(not(any(target="native", target="wasm")))
-pub struct Dfast {
-  priv long : FixedArray[Int32]
-  priv short : FixedArray[Int32]
-  priv hash_log : Int32
-  priv chain_log : Int32
-  priv min_match : Int32
-  priv mut window : Int32
+struct Dfast {
+  long : FixedArray[Int32]
+  short : FixedArray[Int32]
+  hash_log : Int32
+  chain_log : Int32
+  min_match : Int32
+  mut window : Int32
   // The level's window. `window` is more than it while the frame's first
   // blocks may still reach into a dictionary (`preload`).
-  priv base_window : Int32
+  base_window : Int32
   // Where the dictionary ends in the history, while it is in reach; 0 for
   // none.
-  priv mut dict_end : Int32
-  priv history : History
+  mut dict_end : Int32
+  history : History
 }
 
 ///|

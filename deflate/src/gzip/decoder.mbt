@@ -73,39 +73,39 @@ pub extend Header with @debug.Debug::{to_repr}
 /// with `step` and collect output in slices of any size; it holds a raw
 /// DEFLATE decoder (a 32 KiB window and its tables) and the current member's
 /// header, never the whole input or output.
-pub struct Decoder {
-  priv inner : @inflate.Inflater
-  priv until : @codec_bytes.Until
-  priv keep_header : Bool
-  priv max_header_bytes : Int32
+struct Decoder {
+  inner : @inflate.Inflater
+  until : @codec_bytes.Until
+  keep_header : Bool
+  max_header_bytes : Int32
   // Fixed-size header and trailer bytes gathered so far.
-  priv hdr : FixedArray[Byte]
-  priv mut hdr_len : Int32
+  hdr : FixedArray[Byte]
+  mut hdr_len : Int32
   // The header being read: its flags, fixed fields, and variable fields as
   // they gather; `held` counts the bytes in the variable fields.
-  priv mut fixed : @header.Fixed
-  priv mut extra : Field?
-  priv mut extra_left : Int32
-  priv mut name : Field?
-  priv mut comment : Field?
-  priv mut held : Int32
-  priv mut header_crc : UInt32
-  priv mut header : Header?
+  mut fixed : @header.Fixed
+  mut extra : Field?
+  mut extra_left : Int32
+  mut name : Field?
+  mut comment : Field?
+  mut held : Int32
+  mut header_crc : UInt32
+  mut header : Header?
   // The current step.
-  priv mut view : BytesView
-  priv mut in_pos : Int32
-  priv mut out : MutArrayView[Byte]
-  priv mut fixed_out : FixedArray[Byte]?
-  priv mut out_pos : Int32
-  priv empty_out : FixedArray[Byte]
+  mut view : BytesView
+  mut in_pos : Int32
+  mut out : MutArrayView[Byte]
+  mut fixed_out : FixedArray[Byte]?
+  mut out_pos : Int32
+  empty_out : FixedArray[Byte]
   // Stream state.
-  priv mut state : State
-  priv mut members : Int32
-  priv mut crc : UInt32
-  priv mut size : UInt32
-  priv mut failure : @codec.CodecError?
-  priv mut step_consumed : Int32
-  priv mut step_produced : Int32
+  mut state : State
+  mut members : Int32
+  mut crc : UInt32
+  mut size : UInt32
+  mut failure : @codec.CodecError?
+  mut step_consumed : Int32
+  mut step_produced : Int32
 }
 
 ///|

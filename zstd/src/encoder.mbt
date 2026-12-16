@@ -18,35 +18,35 @@
 /// Levels 1..22 select their size-class parameters. Levels 1..12 preserve
 /// their original fast/double-fast/greedy/lazy/lazy2 mapping; levels 13..22
 /// use binary-tree lazy2 or optimal parsing.
-pub struct Encoder {
-  priv checksum : Bool
-  priv content_size : Int64?
-  priv dictionary : Dictionary?
+struct Encoder {
+  checksum : Bool
+  content_size : Int64?
+  dictionary : Dictionary?
   // The level's parameters. The frame's window is `params.window_log`, or
   // the content size of a single-segment frame.
-  priv params : Params
-  priv single_segment : Bool
-  priv block_max : Int32
+  params : Params
+  single_segment : Bool
+  block_max : Int32
   // Unfinished block length in the matcher's shared history.
-  priv mut data_len : Int32
-  priv literals : LiteralsWriter
-  priv matcher : Matcher
-  priv sequences : @seqenc.Block
-  priv sequence_writer : @seqenc.Writer
-  priv sequence_bits : @bits.BitPacker
-  priv hash : @xxhash.Xxh64
+  mut data_len : Int32
+  literals : LiteralsWriter
+  matcher : Matcher
+  sequences : @seqenc.Block
+  sequence_writer : @seqenc.Writer
+  sequence_bits : @bits.BitPacker
+  hash : @xxhash.Xxh64
   // Input taken so far in the frame.
-  priv mut total_in : Int64
+  mut total_in : Int64
   // Output: complete bytes of `writer` wait for the caller.
-  priv writer : @bits.BitPacker
-  priv mut header_written : Bool
-  priv mut flush_requested : Bool
-  priv mut finish_requested : Bool
-  priv mut emitted_final : Bool
-  priv mut done : Bool
-  priv mut failure : @codec.CodecError?
-  priv mut step_consumed : Int32
-  priv mut step_produced : Int32
+  writer : @bits.BitPacker
+  mut header_written : Bool
+  mut flush_requested : Bool
+  mut finish_requested : Bool
+  mut emitted_final : Bool
+  mut done : Bool
+  mut failure : @codec.CodecError?
+  mut step_consumed : Int32
+  mut step_produced : Int32
 }
 
 ///|

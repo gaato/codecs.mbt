@@ -222,9 +222,9 @@ pub fn Crc::combine(
 
 ///|
 /// A running CRC: `write` data in pieces, `value` is the CRC of all of it.
-pub struct Digest {
-  priv crc : Crc
-  priv mut value : UInt64
+struct Digest {
+  crc : Crc
+  mut value : UInt64
 }
 
 ///|
